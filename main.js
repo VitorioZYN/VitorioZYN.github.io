@@ -42,7 +42,7 @@ function setupLanguage() {
   function apply(english) {
     root.lang = english ? 'en' : 'zh-CN';
     strings.forEach(set => set(english));
-    document.title = english ? 'VITORIO // Industrial Software Engineer · SCADA & IoT' : chineseTitle;
+    document.title = english ? 'VITORIO // Chief Engineer · Factory Digitalization' : chineseTitle;
     button.title = button.getAttribute('aria-label');
   }
   apply(preference('language') === 'en');
@@ -114,11 +114,14 @@ function setupProjects() {
       event.preventDefault();
       const body = document.createElement('div');
       body.className = 'project-body';
-      for (const selector of ['h3', '.tags', '.info', '.project-links > a']) {
+      for (const selector of ['h3', '.project-meta', 'p', '.tags', '.info dl', '.project-links > a']) {
         body.append($(selector, card).cloneNode(true));
       }
       $('h3', body).id = 'project-title';
-      content.replaceChildren($('.cover', card).cloneNode(true), body);
+      $('dl', body).classList.add('info');
+      const cover = $('.cover', card).cloneNode(true);
+      $('img', cover).loading = 'eager';
+      content.replaceChildren(cover, body);
       modal.showModal();
       modal.scrollTop = 0;
     });
@@ -128,7 +131,9 @@ function setupProjects() {
     const b = modal.getBoundingClientRect();
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) modal.close();
   });
-  modal.addEventListener('close', () => content.replaceChildren());
+  modal.addEventListener('close', () => {
+    if (!modal.open) content.replaceChildren();
+  });
 }
 
 function setupContact() {
@@ -174,10 +179,17 @@ function setupTerminal() {
         result.append(intro[command === 'whoami' ? 0 : 1].cloneNode(true));
         break;
       case 'projects':
+        for (const project of $$('.project')) {
+          const link = document.createElement('a');
+          link.href = '#' + project.id;
+          link.textContent = $('h3', project).textContent;
+          result.append(link, document.createElement('br'));
+        }
+        break;
       case 'contact': {
         const link = document.createElement('a');
         link.href = '#' + command;
-        link.textContent = command === 'projects' ? 'Batch-SCADA / YK_IOT ↓' : $('.address a').textContent + ' ↓';
+        link.textContent = $('.address a').textContent + ' ↓';
         result.append(link);
         break;
       }

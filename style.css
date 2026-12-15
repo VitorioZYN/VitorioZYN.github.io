@@ -41,7 +41,7 @@ header {
 .bar, .brand, nav, .utilities, .github, #language { display: flex; align-items: center }
 .bar { height: var(--bar); justify-content: space-between; position: relative }
 .brand { gap: 10px }
-nav { position: absolute; left: 50%; transform: translateX(-50%); height: 100%; gap: clamp(30px, 3.6vw, 68px); white-space: nowrap }
+nav { position: absolute; left: 50%; transform: translateX(-50%); height: 100%; gap: clamp(26px, 2.75vw, 54px); white-space: nowrap }
 nav a {
   display: grid; place-items: center; position: relative; height: 100%;
   font-size: 15px; font-weight: 600; letter-spacing: .08em; color: #c0cad3;
@@ -172,7 +172,6 @@ h1::after {
 [data-motion="on"] .online i { animation: pulse 2.2s ease-in-out infinite alternate }
 @keyframes pulse { to { box-shadow: 0 0 6px 2px #32f4fc88, 0 0 0 5px #32f4fc20 } }
 #clock { border-left: 1px solid #63829185; padding-left: 22px; letter-spacing: .08em }
-time { color: var(--white); margin-left: 5px }
 #motion { display: grid; place-items: center; width: 42px; height: 40px; border: 1px solid #5d858f; background: #06131ac9 }
 #motion:hover { border-color: var(--cyan) }
 #motion svg { width: 19px; height: 19px; fill: var(--cyan) }
@@ -181,7 +180,7 @@ time { color: var(--white); margin-left: 5px }
 /* Projects and the detail viewer */
 .section { padding-block: clamp(50px, 4.2vw, 84px) }
 .section + .section { border-top: 1px solid var(--line) }
-.section-title, h2, .text-link, summary, .project-links, .tags, .flow { display: flex; align-items: center }
+.section-title, h2, .text-link, summary, .tags { display: flex; align-items: center }
 .section-title { gap: 22px; margin-bottom: 32px }
 h2 { font-size: clamp(28px, 2.15vw, 38px); letter-spacing: .065em; line-height: 1.25; white-space: nowrap }
 .section-title h2::before {
@@ -193,14 +192,67 @@ h2 { font-size: clamp(28px, 2.15vw, 38px); letter-spacing: .065em; line-height: 
 .text-link, summary { gap: 9px; color: #c8d7df; font-size: 14px; font-weight: 600; letter-spacing: .06em }
 .text-link:hover, footer a:hover { color: var(--cyan) }
 .text-link .icon:last-child { color: var(--cyan); width: 16px; height: 16px }
-.projects, .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 2.1vw, 36px) }
+/* Whole-plant planning */
+.architecture, .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7%; align-items: center }
+.approach { display: grid; gap: 24px }
+.approach > div { display: grid; grid-template-columns: 30px 1fr; column-gap: 16px; row-gap: 6px }
+.approach .icon { width: 26px; height: 26px; color: var(--cyan); stroke-width: 1.6 }
+.approach h3 { font-size: clamp(18px, 1.34vw, 22px); letter-spacing: .05em }
+.approach p { grid-column: 2; color: #b4c5d0; line-height: 1.8; font-size: 15px; text-wrap: balance }
+.blueprint {
+  position: relative; margin: 0; padding: clamp(22px, 2vw, 36px); border: 1px solid #294652;
+  background: linear-gradient(#32f4fc08 1px, transparent 1px) center / 24px 24px,
+              linear-gradient(90deg, #32f4fc08 1px, transparent 1px) center / 24px 24px,
+              radial-gradient(ellipse at 74% 40%, #09303a, transparent 70%), #09131c;
+}
+.blueprint::before, .blueprint::after {
+  position: absolute; width: 12px; height: 12px; content: ""; border: solid var(--cyan); border-width: 2px 0 0 2px;
+}
+.blueprint::before { top: -1px; left: -1px }
+.blueprint::after { bottom: -1px; right: -1px; transform: rotate(180deg) }
+.blueprint figcaption { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; letter-spacing: .05em }
+.blueprint figcaption span:last-child { font: bold 14px/1 var(--mono); color: var(--cyan); letter-spacing: .12em; white-space: nowrap }
+.blueprint b { color: var(--yellow) }
+.layers { --space: 8px; margin-top: 24px; display: grid; gap: 21px; --pitch: 96px }
+.layers > div { position: relative; display: flex; align-items: center; gap: var(--space) }
+.layers dt { width: calc(var(--pitch) - var(--space)); color: #b9cfd8; font-size: 14px }
+.layers dd {
+  flex: 1; font: 600 15px/40px var(--mono); color: #aaf7fc; letter-spacing: .02em; text-align: center;
+  background: #0a2530; border: 1px solid #286174;
+}
+.layers div:first-child dd { color: var(--yellow); background: #22291e; border-color: #767a31 }
+.layers div:last-child dd { color: #d3dee8; background: #101d29; border-color: #3d5566 }
+.layers div + div::before {
+  content: ""; position: absolute; left: var(--pitch); right: 0; height: 21px; bottom: 100%;
+  --span: calc((100% + var(--space)) / 3);
+  --wire: linear-gradient(#4192a2 0 0);
+  background:
+    radial-gradient(circle, #74f4fa 2px, transparent 2.5px) center / 6px 6px,
+    var(--wire) center / 1px 100%,
+    var(--wire) center / calc(2 * var(--span)) 1px;
+  background-repeat: no-repeat;
+}
+.layers div + div::after {
+  content: ""; position: absolute; left: var(--pitch); right: 0; bottom: 100%; height: 21px;
+  background: linear-gradient(90deg, transparent calc(50% - .6px), #4192a2 calc(50% - .5px) calc(50% + .6px), transparent calc(50% + .6px)) center / calc((100% + var(--space)) / 3) 100%;
+}
+.layers div:nth-child(2)::after { height: 11px }
+
+/* Project covers and cards */
+.projects {
+  --gap: clamp(20px, 1.8vw, 32px);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
+}
 .project {
-  display: flex; flex-direction: column; position: relative;
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0;
+  display: flex; flex-direction: column; position: relative; scroll-margin-top: 20px;
   background: var(--panel); border: 1px solid #273945; transition: border-color .2s;
 }
 .project:has(summary:hover), .project:focus-within { border-color: var(--cyan) }
-.cover { position: relative; overflow: hidden; aspect-ratio: 2.35; border-bottom: 1px solid var(--line) }
+.cover { position: relative; overflow: hidden; aspect-ratio: 2.1; border-bottom: 1px solid var(--line) }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .48s }
+/* Use the factory in the upper right of the control room artwork for the milling case. */
+.cover-plant img { object-position: center top; transform-origin: 72% top; scale: 2.98 }
 .project:has(summary:hover) .cover img { transform: scale(1.035) }
 .cover span {
   position: absolute; top: 16px; left: 16px; padding: 7px 13px;
@@ -208,32 +260,42 @@ h2 { font-size: clamp(28px, 2.15vw, 38px); letter-spacing: .065em; line-height: 
   color: var(--white); background: #030b11e8; border-left: 3px solid var(--yellow);
 }
 .cover i { font-style: normal; color: var(--cyan) }
-.project-body { display: flex; flex: 1; flex-direction: column; padding: clamp(22px, 2vw, 36px) }
-h3, h4 { font-weight: 700; line-height: 1.3; letter-spacing: .02em }
-h3 { font-size: clamp(24px, 1.95vw, 34px) }
-.project p, .profile p, .contact p, .info dd { margin: 12px 0 22px; color: var(--muted); line-height: 1.85; font-size: 15px }
-.tags { flex-wrap: wrap; gap: 7px; margin-top: auto }
-.tags li {
-  font: 13px/1.25 var(--mono); letter-spacing: .02em; padding: 5px 9px;
-  color: #a8d7e5; background: #10222d;
+.project-body { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 1.55vw, 26px) }
+.project-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; font-size: 14px }
+.role { color: var(--cyan); font-weight: 600; letter-spacing: .04em }
+.dates { color: var(--muted); font: 14px/1.3 var(--mono); white-space: nowrap; letter-spacing: .03em }
+.dates::before { content: ""; display: inline-block; width: 1px; height: 11px; margin-right: 16px; background: #39505f }
+#clock time { color: var(--white); margin-left: 5px }
+h3 { font-size: clamp(24px, 1.95vw, 34px); font-weight: 700; line-height: 1.35; letter-spacing: .02em }
+.project h3 { font-size: clamp(17px, 1.4vw, 22px); letter-spacing: 0; text-wrap: balance }
+@media (min-width: 761px) {
+  html:lang(en) .project h3 { min-height: 2.7em }
 }
-.project-links { margin-top: 25px; padding-top: 20px; justify-content: space-between; border-top: 1px solid var(--line); flex-wrap: wrap; gap: 18px }
-summary { list-style: none; color: var(--cyan); width: fit-content }
+.project-body h3 span { display: inline-block }
+.project-body p, .profile p, .contact p, .info dd { color: #b7c6d0; line-height: 1.8; font-size: 15px; text-wrap: pretty }
+.project-body p, .profile p, .contact p { margin: 12px 0 22px }
+.tags { flex-wrap: wrap; gap: 6px; margin-top: auto }
+.tags li { font: 13px/1.25 var(--mono); padding: 5px 8px; color: #a8d7e5; background: #10222d }
+.project-links {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 22px; padding-top: 13px; border-top: 1px solid var(--line);
+}
+.project-links > a { position: relative; padding-block: 7px }
+summary { list-style: none; color: var(--cyan); width: fit-content; white-space: nowrap; padding-block: 7px }
 summary::-webkit-details-marker { display: none }
 summary:hover { color: var(--yellow) }
-details[open] { width: 100% }
-details[open] .icon { transform: rotate(90deg) }
+summary .icon { transition: transform .2s }
+summary:hover .icon { transform: translateX(4px) }
 .has-dialog summary::before { content: ""; position: absolute; inset: 0 }
-.project-links a { position: relative }
+details[open] { width: 100% }
+details[open] summary .icon { transform: rotate(90deg) }
 details:not([open]) > .info { display: none }
-.info { margin-top: 26px }
-.info h4 { font-size: 20px; margin-bottom: 18px }
-.info dt { color: #edf6fb; font-weight: 600 }
-.info dd { margin: 5px 0 18px }
-.flow { flex-wrap: wrap; gap: 6px 12px; font: 600 14px/1.6 var(--mono); color: var(--cyan); margin-bottom: 18px }
-.flow li + li::before { content: "→"; color: #7394a5; margin-right: 12px }
-.modules a { font-family: var(--mono); color: var(--cyan) }
-.modules a:hover { text-decoration: underline }
+.info { border-top: 1px solid #2c4554; margin-top: 20px; padding-top: 2px }
+.info dt { color: var(--cyan); font-weight: 600; margin-top: 16px }
+.info dd { margin-top: 4px }
+.info .project-meta { margin-top: 12px }
+dialog .text-link { align-self: flex-start; color: var(--cyan); margin-top: 16px; padding-block: 6px }
+dialog .text-link:hover { color: var(--yellow) }
 body:has(dialog[open]) { overflow: hidden }
 dialog {
   color: var(--white); background: #0a131b; border: 1px solid #406472; padding: 0;
@@ -242,20 +304,26 @@ dialog {
 dialog::backdrop { background: #01060cdb; backdrop-filter: blur(6px) }
 dialog form { position: sticky; height: 0; top: 0; z-index: 1 }
 dialog button {
-  width: 42px; height: 42px; background: #04090fe8; position: absolute; right: 14px; top: 14px;
+  width: 40px; height: 40px; background: #04090fe8; position: absolute; right: 14px; top: 14px;
   display: grid; place-items: center; border: 1px solid #748f99;
 }
 dialog button:hover { color: var(--cyan) }
 dialog .cover { aspect-ratio: 3.6 }
+dialog .cover-plant img { object-position: center 20%; scale: 2.7 }
+dialog .project-meta { margin-top: 12px }
+dialog .project-body h3 { font-size: clamp(20px, 2vw, 26px) }
 dialog .project-body { padding: clamp(22px, 3vw, 38px) }
-dialog .tags { margin-top: 17px }
-dialog .text-link { align-self: flex-start; color: var(--cyan); padding-block: 6px }
-dialog .text-link:hover { color: var(--yellow) }
 
 /* Profile and local command console */
-.about { align-items: center; gap: 7% }
-.profile p { font-size: 16px }
-.skills { display: grid; grid-template-columns: max-content 1fr; gap: 15px 26px; align-items: center }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0; border-block: 1px solid var(--line); padding-block: 16px }
+.metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px }
+.metrics dd { color: var(--yellow); font: bold 32px/1 var(--mono) }
+.metrics dd span { font: 600 14px/1 var(--sans) }
+.metrics dt { color: #c6d6df; font-size: 14px }
+.terminal { min-width: 0 }
+
+.profile p { font-size: 16px; margin-bottom: 0 }
+.skills { display: grid; grid-template-columns: max-content 1fr; gap: 11px 22px; align-items: center }
 .skills dt, .term-head, .command, .shortcuts { display: flex; align-items: center; gap: 12px }
 .skills .icon, .term-head b, .term-screen b { color: var(--cyan) }
 .skills dd { font: 15px/1.55 var(--mono); color: #adc3ce }
@@ -263,7 +331,7 @@ dialog .text-link:hover { color: var(--yellow) }
 .term-head { padding: 10px 22px; color: #b4c7d2; border-bottom: 1px solid #234253; background: #0f1d25 }
 .term-head b { font-size: 17px }
 .term-head i { margin-left: auto }
-.term-screen { height: 183px; overflow: auto; padding: 18px 22px; color: #d8e8f3; overflow-wrap: anywhere }
+.term-screen { height: 206px; overflow: auto; padding: 18px 22px; color: #d8e8f3; overflow-wrap: anywhere }
 .term-screen:focus-visible, .command:focus-within { outline: 1px solid var(--cyan); outline-offset: -1px }
 .prompt { color: var(--cyan); font-weight: bold }
 .prompt:not(:first-child) { margin-top: 8px }
@@ -317,11 +385,18 @@ html:lang(en) .actions .btn { gap: 10px }
 @media (min-width: 1850px) {
   .scene { object-position: 75% 10% }
 }
+@media (min-width: 761px) and (max-width: 1150px) {
+  .project { flex-basis: calc((100% - var(--gap)) / 2) }
+  .project h3 { font-size: clamp(19px, 2.05vw, 23px) }
+}
+@media (min-width: 1151px) and (max-width: 1320px) {
+  .tags li { font-size: 12px; padding-inline: 6px }
+}
 @media (max-width: 1150px) {
   .wrap { width: 89% }
   .brand { width: 144px }
   .brand img { min-width: 0 }
-  nav { gap: 28px }
+  nav { gap: 21px }
   nav a { font-size: 14px }
   .lead { max-width: 48vw; letter-spacing: 0 }
   .hero::before {
@@ -329,13 +404,17 @@ html:lang(en) .actions .btn { gap: 10px }
                 linear-gradient(0deg, #050b11fb, #040b1199 10%, transparent 30%);
   }
   .skills { column-gap: 15px }
-  .about { gap: 4% }
+  .architecture, .about { gap: 4% }
+  .layers { --pitch: 86px }
+  .approach > div { column-gap: 10px }
+  .approach { gap: 16px }
   .skills dd { font-size: 14px }
 }
 @media (max-width: 970px) {
   :root { --bar: 66px }
   .brand { width: 130px; gap: 6px }
-  nav { gap: 24px }
+  nav { gap: 17px }
+  nav a { letter-spacing: .025em }
   .utilities { gap: 18px }
   .github { padding: 0; width: 36px; clip-path: none; justify-content: center; background: none }
   .github::before, .github .icon:last-child, .github span { display: none }
@@ -351,8 +430,13 @@ html:lang(en) .actions .btn { gap: 10px }
   .btn { min-width: 138px; font-size: 15px; gap: 10px }
   .telemetry { gap: 16px }
   #clock { padding-left: 16px }
-  .project-links { gap: 10px }
-  .project-body { padding: 19px }
+  .blueprint { padding: 16px }
+  .layers { --pitch: 76px; --space: 5px }
+  .layers dt { font-size: 13px }
+  .layers dd { font-size: 13px }
+  .approach p { font-size: 14px }
+  .metrics dt { font-size: 13px }
+  .metrics dd { font-size: 28px }
   .profile p { font-size: 15px }
   .term-screen { height: 235px }
   .term-screen, .term-head, .command, .shortcuts { padding-inline: 15px }
@@ -407,9 +491,22 @@ html:lang(en) .actions .btn { gap: 10px }
   h2 { font-size: 24px }
   .en-name { font-size: 11px; letter-spacing: .12em }
   .text-link { font-size: 13px; gap: 6px }
-  .projects, .about { grid-template-columns: 1fr; gap: 26px }
+  .architecture, .about { grid-template-columns: minmax(0, 1fr); gap: 26px }
+  .approach { gap: 20px }
+  .approach > div { column-gap: 8px }
+  .approach .icon { width: 23px; height: 23px }
+  .blueprint { padding: 20px }
+  .project { flex-basis: 100% }
   .project-body { padding: 22px }
-  .cover { aspect-ratio: 2.1 }
+  .project-meta { gap: 5px 10px; font-size: 13px }
+  .dates { font-size: 13px; letter-spacing: 0 }
+  .dates::before { display: none }
+  .project h3 { font-size: 21px }
+  .project-body p, .info dd { font-size: 14px }
+  summary { font-size: 13px }
+  .info { margin-top: 12px }
+  dialog .cover { aspect-ratio: 2.65 }
+  .metrics { margin-block: 20px }
   .skills { gap: 14px 24px }
   .term-screen { height: 190px }
   .term-screen, .term-head, .command, .shortcuts { padding-inline: 20px }
@@ -433,9 +530,20 @@ html:lang(en) .actions .btn { gap: 10px }
   .tags li { font-size: 12px; padding-inline: 6px }
   .actions { gap: 12px }
   .eyebrow::after { display: none }
-  .project-body, .contact { padding: 19px }
+  .contact { padding: 19px }
   .section-title { gap: 12px }
+  .blueprint { padding: 15px 13px }
+  .blueprint figcaption { font-size: 15px }
+  .layers { gap: 17px; margin-top: 18px; --pitch: 74px }
+  .layers div + div::before, .layers div + div::after { height: 17px }
+  .layers div:nth-child(2)::after { height: 9px }
+  .layers dd { line-height: 35px; font-size: 12px }
+  .layers dt { font-size: 12px }
+  .project-body { padding: 19px }
   .cover span { top: 12px; left: 12px; font-size: 11px }
+  .project h3 { font-size: clamp(17px, 4.6vw, 21px) }
+  .metrics dt { font-size: 12px }
+  .metrics dd { font-size: 26px }
   .skills { font-size: 14px; gap: 12px }
   .skills dt { gap: 7px }
   .skills dd { font-size: 13px }
@@ -451,8 +559,13 @@ html:lang(en) .actions .btn { gap: 10px }
   .lead { font-size: clamp(13px, 3.8vw, 14px) }
   .btn { font-size: 14px }
   .term-screen { height: 230px }
-  html:lang(en) .project-links { font-size: 13px; gap: 6px }
-  html:lang(en) summary { font-size: 13px; letter-spacing: 0; gap: 4px }
+  .project h3 { font-size: 18px }
+  .dates { font-size: 12px }
+  .layers { --pitch: 68px }
+  .blueprint figcaption span:last-child { font-size: 12px; letter-spacing: 0 }
+  .layers dd { font-size: 11px; letter-spacing: 0 }
+  .metrics dt { font-size: 11px }
+  .metrics dd { font-size: 24px }
   .shortcuts button { padding-inline: 5px; font-size: 12px }
   footer .wrap { letter-spacing: 0; font-size: 11px }
   .address a { font-size: 16px }
@@ -460,6 +573,10 @@ html:lang(en) .actions .btn { gap: 10px }
   .contact .actions { flex-direction: column }
   .contact .btn { flex: auto }
   nav { gap: 4px }
+}
+@media (max-width: 350px) {
+  .project-body h3 { letter-spacing: 0 }
+  .project .project-body h3 { font-size: 17px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }

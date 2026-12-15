@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VITORIO // 工业软件开发者 · SCADA 与工业物联网</title>
-  <meta name="description" content="Vitorio 的工业软件作品集。用 C#、.NET 和 WPF 开发工业数据采集、边缘通信、SCADA 系统和桌面应用。">
-  <meta property="og:title" content="VITORIO // 工业软件开发者">
-  <meta property="og:description" content="从 PLC 到桌面应用，了解 Batch-SCADA 与 YK_IOT 的实现。">
+  <title>VITORIO // 总工程师 · 整厂数字化架构设计</title>
+  <meta name="description" content="Vitorio，总工程师。主导整厂数字化方案与架构设计，统筹国内外项目交付。曾负责阿联酋 RAK 陶瓷厂 MOM/MES 项目，全程用英语与客户沟通。">
+  <meta property="og:title" content="VITORIO // 总工程师 · 整厂数字化架构设计">
+  <meta property="og:description" content="整厂数字化规划、系统架构与海外项目交付。了解我如何用英语协调阿联酋 RAK 陶瓷厂的 MES 项目。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://vitoriozyn.github.io/assets/hero.webp">
   <meta name="theme-color" content="#060b10">
@@ -22,10 +22,14 @@
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zM2 5l10 8 10-8"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></symbol>
     <symbol id="chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
     <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.6 16 4.6 16 0v-13M4 12c0 4.6 16 4.6 16 0"/></symbol>
     <symbol id="desktop" viewBox="0 0 24 24"><path d="M2 3.5h20v13H2zM12 17v4m-5 0h10M6 8l2 2-2 2m5 0h5"/></symbol>
+    <symbol id="plan" viewBox="0 0 24 24"><path d="M14 3H3v18h18V10M3 14h5m0 0v7M10 9l8-8 4 4-8 8-5 1zM16 3l4 4"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="team" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.5"/><path d="M6 21v-2a6 6 0 0 1 12 0v2zM6 5a3.5 3.5 0 0 0 0 7m12-7a3.5 3.5 0 0 1 0 7M5 14a5 5 0 0 0-4 5h2m16-5a5 5 0 0 1 4 5h-2"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
   </svg>
   <a class="skip" href="#main" data-en="Skip to content">跳到主要内容</a>
@@ -37,7 +41,8 @@
       </a>
       <nav id="nav" aria-label="站内导航" data-label="Navigation">
         <a href="#home" aria-current="location" data-en="Home">首页</a>
-        <a href="#projects" data-en="Projects">项目展示</a>
+        <a href="#architecture" data-en="Architecture">方案架构</a>
+        <a href="#projects" data-en="Projects">项目经验</a>
         <a href="#about" data-en="About">关于我</a>
         <a href="#contact" data-en="Contact">联系方式</a>
       </nav>
@@ -60,12 +65,12 @@
       <canvas id="rain" aria-hidden="true"></canvas>
       <div class="wrap hero-inner">
         <div class="intro">
-          <div class="eyebrow" lang="en"><i class="slashes"></i>Industrial Software Engineer</div>
+          <div class="eyebrow" lang="en"><i class="slashes"></i>Chief Engineer</div>
           <h1><img src="assets/logo.png" width="1200" height="379" alt="Vitorio"></h1>
-          <p class="mission" data-en="Connecting machines and software">工业物理世界与智能软件融合者</p>
+          <p class="mission" data-en="Factory Digitalization Architect">总工程师 · 整厂数字化架构设计</p>
           <p class="lead">
-            <span data-en="I connect factory equipment to MES through edge services.">专注工业数据采集、边缘通信与 MES 集成。</span>
-            <span data-en="I build C# and .NET desktop tools for plant engineers.">用 C# 和 .NET 做工程师用得顺手的桌面应用。</span>
+            <span data-en="I design factory systems and coordinate production, equipment and IT teams.">主导整厂方案设计，统筹生产、设备与 IT 团队。</span>
+            <span data-en="I led an MES rollout in the UAE, working with the client in English.">在阿联酋主导 MES 交付，全程用英语对接客户。</span>
           </p>
           <div class="actions">
             <a class="btn primary" href="#projects"><span data-en="View projects">查看项目</span><svg class="icon"><use href="#arrow"/></svg></a>
@@ -73,7 +78,7 @@
           </div>
         </div>
         <div class="hero-foot">
-          <a class="scroll" href="#projects" aria-label="向下浏览项目" data-label="Scroll to projects">
+          <a class="scroll" href="#architecture" aria-label="向下浏览方案与架构" data-label="Scroll to architecture">
             <svg viewBox="0 0 18 28" aria-hidden="true"><rect x="1" y="1" width="16" height="26" rx="8"/><path d="M9 6v6"/></svg>Scroll down
           </a>
           <div class="telemetry">
@@ -90,74 +95,147 @@
       </div>
     </section>
 
+    <section class="wrap section" id="architecture">
+      <div class="section-title">
+        <h2 data-en="Factory architecture">方案与架构</h2>
+        <span class="en-name">Architecture</span><i class="rule"></i>
+      </div>
+      <div class="architecture">
+        <div class="approach">
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#plan"/></svg>
+            <h3 data-en="Factory-wide planning">整厂方案规划</h3>
+            <p data-en="I define the roles of ERP, MES, QMS and WMS from work order release to finished goods receipt.">从生产工艺出发，划分 ERP、MES、QMS 和 WMS 的职责，设计从工单下达到成品入库的业务流程。</p>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#layers"/></svg>
+            <h3 data-en="Systems and network design">系统与网络架构</h3>
+            <p data-en="I plan network redundancy, edge collection and interfaces so process data can be traced by batch.">规划全厂网络与冗余方案，设计设备接入、边缘采集和系统接口，让工艺数据可按批次追溯。</p>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#team"/></svg>
+            <h3 data-en="Project leadership">跨部门项目统筹</h3>
+            <p data-en="I plan each rollout and coordinate integration tests, cutover and training across teams.">制定各系统的实施计划，协调生产、设备与 IT 团队完成现场联调、系统切换和人员培训。</p>
+          </div>
+        </div>
+        <figure class="blueprint">
+          <figcaption>
+            <span data-en="Plant architecture">整厂系统架构示意</span>
+            <span aria-hidden="true">IT <b>↕</b> OT</span>
+          </figcaption>
+          <dl class="layers">
+            <div><dt data-en="Business">企业管理</dt><dd>ERP</dd></div>
+            <div><dt data-en="Operations">制造运营</dt><dd>MES</dd><dd>QMS</dd><dd>WMS</dd></div>
+            <div><dt data-en="Control">监控与控制</dt><dd>SCADA</dd><dd>Batch</dd><dd data-en="Edge I/O">边缘采集</dd></div>
+            <div><dt data-en="Equipment">现场设备</dt><dd>PLC</dd><dd data-en="Sensors">传感器</dd><dd data-en="Drives">变频器</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
     <section class="wrap section" id="projects">
       <div class="section-title">
-        <h2 data-en="Projects">精选项目</h2>
+        <h2 data-en="Projects">项目经验</h2>
         <span class="en-name">Projects</span><i class="rule"></i>
         <a class="text-link" href="https://github.com/VitorioZYN?tab=repositories" target="_blank" rel="noopener">
-          <span data-en="All repos">全部仓库</span><svg class="icon"><use href="#external"/></svg>
+          <span data-en="GitHub">代码仓库</span><svg class="icon"><use href="#external"/></svg>
         </a>
       </div>
       <div class="projects">
-        <article class="project">
+        <article class="project" id="mom">
           <div class="cover">
-            <img src="assets/batch.webp" width="1817" height="866" loading="lazy" alt="Batch-SCADA 工业控制室概念插画" data-alt="Concept art of a SCADA control room">
-            <span>01 <i>//</i> SCADA</span>
+            <img src="assets/batch.webp" width="1817" height="866" loading="lazy" alt="工业控制室与生产看板概念插画" data-alt="Concept illustration of a plant control room">
+            <span>01 <i>//</i> MOM</span>
           </div>
           <div class="project-body">
-            <h3>Batch-SCADA</h3>
-            <p data-en="A batch production system connecting data collection and scheduling with weighing, receiving and a central dashboard.">批量生产数据采集与调度系统，连接现场采集、称重操作、仓库收货与中央看板。</p>
-            <ul class="tags"><li>C#</li><li>.NET</li><li>WPF</li><li>Modbus</li><li>OPC UA</li><li>MQTT</li></ul>
+            <h3 id="mom-title" data-en="MOM platform for a household products plant">日化工厂 MOM 制造运营平台</h3>
+            <p data-en="I led process design and planned the plant network and data collection architecture, enabling batch traceability from weighing to storage.">牵头梳理生产流程，设计全厂网络与数据采集架构，实现从称重配料到成品入库的批次追溯。</p>
+            <ul class="tags"><li>MOM</li><li>MES</li><li>QMS</li><li>WMS</li><li>SCADA</li><li>Batch</li></ul>
             <div class="project-links">
               <details>
-                <summary><span data-en="Project details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
+                <summary aria-labelledby="mom-title mom-summary"><span id="mom-summary" data-en="Details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
                 <div class="info">
-                  <h4 data-en="From PLCs to the desktop">从 PLC 到桌面</h4>
-                  <ol class="flow"><li>PLC</li><li>Collector.Edge</li><li>MQTT</li><li>WPF</li></ol>
+                  <div class="project-meta">
+                    <span class="role" data-en="Process design">业务流程与架构设计</span>
+                    <span class="dates"><time datetime="2026-02">2026.02</time> — <time datetime="2026-11">2026.11</time></span>
+                  </div>
                   <dl>
-                    <dt data-en="Collect and publish">采集与发布</dt>
-                    <dd data-en="Collector.Edge reads device values over Modbus and OPC UA. It publishes MQTT streams, retained snapshots and device status.">Collector.Edge 通过 Modbus 和 OPC UA 读取设备数据，再通过 MQTT 发布标准数据流、保留快照和设备状态。</dd>
-                    <dt data-en="Handle interruptions">应对断线</dt>
-                    <dd data-en="The collector reconnects after an interruption. Idempotent processing prevents duplicate messages from causing duplicate operations.">连接中断后自动重连，配合幂等处理，避免同一条消息重复触发业务操作。</dd>
-                    <dt data-en="Support four workstations">适配四种工作场景</dt>
-                    <dd data-en="Four WPF clients serve the central dashboard, weighing station, WMS receiving desk and collector UI. The system integrates with MES, MySQL and read-only WinCC data in SQL Server, and exports Excel reports.">四个 WPF 客户端分别服务于中央看板、称重操作台、WMS 收货和采集器操作。系统对接 MES 和 MySQL，通过 SQL Server 只读访问 WinCC 数据，并支持导出 Excel 报表。</dd>
+                    <dt data-en="Process design">业务设计</dt>
+                    <dd data-en="I defined how teams prepare and issue materials, record output, inspect batches and manage warehouse movements.">牵头制定备料、领料、报工、质检和出入库规范，明确各环节的操作与数据交接要求。</dd>
+                    <dt data-en="Architecture">架构规划</dt>
+                    <dd data-en="I designed the network topology, communications and redundancy, and built a platform to collect equipment data across workshops.">设计网络拓扑、通信与冗余方案，搭建设备采集平台，统一接入各车间的数据。</dd>
+                    <dt data-en="Integration">系统集成</dt>
+                    <dd data-en="I built SCADA, batch control and dashboards, integrating them with MES and WMS. Production, quality, warehouse and equipment systems went live together.">开发 SCADA、Batch 和生产看板，对接 MES 与 WMS。生产、质量、仓储和设备系统同期上线。</dd>
                   </dl>
                 </div>
               </details>
-              <a class="text-link" href="mailto:504093361@qq.com?subject=Batch-SCADA"><svg class="icon"><use href="#mail"/></svg><span data-en="Email me">邮件交流</span></a>
+              <a class="text-link" href="mailto:504093361@qq.com?subject=MOM"><svg class="icon"><use href="#mail"/></svg><span data-en="Email me">邮件交流</span></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" id="rak">
           <div class="cover">
-            <img src="assets/iot.webp" width="1817" height="866" loading="lazy" alt="YK_IOT 工业网关概念插画" data-alt="Concept art of an industrial IoT gateway">
-            <span>02 <i>//</i> IoT</span>
+            <img src="assets/iot.webp" width="1817" height="866" loading="lazy" alt="工业物联网网关概念插画" data-alt="Concept illustration of an industrial IoT gateway">
+            <span>02 <i>//</i> MOM / MES</span>
           </div>
           <div class="project-body">
-            <h3>YK_IOT</h3>
-            <p data-en="A personal C# IoT project exploring device simulation, edge collection, message consumers and desktop monitoring.">用 C# 实现的个人物联网项目，涵盖设备模拟、边缘采集、消息消费和桌面监控。</p>
-            <ul class="tags"><li>C#</li><li>.NET</li><li>IoT</li><li>Kafka</li><li>SCADA</li></ul>
+            <h3 id="rak-title"><span data-en="RAK Ceramic">阿联酋 RAK 陶瓷厂</span> <span data-en="MOM/MES, UAE">MOM/MES 系统</span></h3>
+            <p data-en="As project lead, I worked in English with the client’s IT and electrical teams to plan plant connectivity and coordinate commissioning.">作为项目负责人，全程用英语与客户 IT 和电气团队沟通，统筹设备接入与系统联调。</p>
+            <ul class="tags"><li>MES</li><li>IoT</li><li>Docker</li><li>Linux</li></ul>
             <div class="project-links">
               <details>
-                <summary><span data-en="Project details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
+                <summary aria-labelledby="rak-title rak-summary"><span id="rak-summary" data-en="Details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
                 <div class="info">
-                  <h4 data-en="Explore the source by module">按模块阅读源码</h4>
-                  <dl class="modules">
-                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/DeviceSimulator" target="_blank" rel="noopener">DeviceSimulator ↗</a></dt>
-                    <dd data-en="Start here to explore how the project simulates a device.">从设备模拟器入手，了解项目如何模拟现场设备。</dd>
-                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/Collector.Edge" target="_blank" rel="noopener">Collector.Edge ↗</a></dt>
-                    <dd data-en="Explore the edge collector's configuration, processing and message publishing modules.">查看边缘采集器的配置、数据处理与消息发布模块。</dd>
-                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/KafkaConsumer" target="_blank" rel="noopener">KafkaConsumer ↗</a></dt>
-                    <dd data-en="See how a consumer reads Kafka messages. Compare it with MesConsumer.">查看 Kafka 消费端的实现，也可以与仓库中的 MesConsumer 对照阅读。</dd>
-                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/YK_SCADA" target="_blank" rel="noopener">YK_SCADA ↗</a></dt>
-                    <dd data-en="Explore the desktop views and the view models behind them.">通过 Views 和 ViewModel 目录了解桌面界面的组织方式。</dd>
+                  <div class="project-meta">
+                    <span class="role" data-en="Project lead">项目负责人</span>
+                    <span class="dates"><time datetime="2025-02">2025.02</time> — <time datetime="2025-08">2025.08</time></span>
+                  </div>
+                  <dl>
+                    <dt data-en="Plant design">方案设计</dt>
+                    <dd data-en="I planned the plant network and multi-protocol data collection, then guided installation and commissioning.">规划全厂网络拓扑、多协议设备接入与批量采集方案，制定施工计划并指导安装、调试。</dd>
+                    <dt data-en="Platform deployment">平台部署</dt>
+                    <dd data-en="I set up hyperconverged infrastructure and virtualization, deployed MES, Docker and Linux edge nodes, and planned failover and data recovery.">搭建超融合与虚拟化平台，部署 MES、Docker 和边缘 Linux 节点，制定冗余与数据恢复方案。</dd>
+                    <dt data-en="Technical coordination in English">英语技术沟通</dt>
+                    <dd data-en="I used English throughout the project to review network design, device interfaces and commissioning plans with the client’s IT and electrical teams.">全程以英语与客户 IT 和电气团队讨论网络架构、确认设备接口，协调现场调试安排。</dd>
+                    <dt data-en="On-site delivery in the UAE">海外现场交付</dt>
+                    <dd data-en="I inspected installations, tested system integration and trained production managers to use MES for scheduling, dispatch and traceability.">参与施工质检与系统联调，培训生产管理人员使用 MES 进行排产、调度和批次追溯。</dd>
                   </dl>
                 </div>
               </details>
-              <a class="text-link" href="https://github.com/VitorioZYN/YK_IOT" target="_blank" rel="noopener">
-                <svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#external"/></svg>
-              </a>
+              <a class="text-link" href="mailto:504093361@qq.com?subject=RAK%20MOM%2FMES"><svg class="icon"><use href="#mail"/></svg><span data-en="Email me">邮件交流</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="milling">
+          <div class="cover cover-plant">
+            <img src="assets/batch.webp" width="1817" height="866" loading="lazy" alt="工业厂区概念插画" data-alt="Concept illustration of a processing plant">
+            <span>03 <i>//</i> BATCH</span>
+          </div>
+          <div class="project-body">
+            <h3 id="milling-title" data-en="Automated batching and ball milling for ceramics">陶瓷智能配料与球磨系统</h3>
+            <p data-en="I designed batching workflows for multiple loaders and feeders and automated ball mill control. Plants in Henan, Hunan, Guangdong and Guangxi use the system.">设计多车协同配料方案，实现球磨机自动控制。系统已在河南、湖南、广东和广西投用。</p>
+            <ul class="tags"><li>C#</li><li>Python</li><li>Axure</li></ul>
+            <div class="project-links">
+              <details>
+                <summary aria-labelledby="milling-title milling-summary"><span id="milling-summary" data-en="Details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
+                <div class="info">
+                  <div class="project-meta">
+                    <span class="role" data-en="Control design">需求与控制方案设计</span>
+                    <span class="dates"><time datetime="2023-06">2023.06</time> — <time datetime="2025-04">2025.04</time></span>
+                  </div>
+                  <dl>
+                    <dt data-en="Requirements">需求与原型</dt>
+                    <dd data-en="I defined requirements and used Axure to prototype loader and feeder workflows with live batching progress.">主导需求分析，用 Axure 设计多台铲车向多台喂料机供料的操作流程，实时展示配料进度。</dd>
+                    <dt data-en="Hardware and software">软硬件协同</dt>
+                    <dd data-en="I contributed to hardware and communications design, selected and tested critical devices, and guided on-site installation.">参与硬件架构与通信方案设计，选型并验证关键设备，指导现场施工。</dd>
+                    <dt data-en="Control and commissioning">控制与调试</dt>
+                    <dd data-en="I used Python and C# to collect data and automatically set drive frequency and milling time to match process requirements.">用 Python 和 C# 开发采集与控制程序，按工艺要求自动调节球磨机变频器频率和运行时长。</dd>
+                  </dl>
+                </div>
+              </details>
+              <a class="text-link" href="mailto:504093361@qq.com?subject=Ceramic%20batching"><svg class="icon"><use href="#mail"/></svg><span data-en="Email me">邮件交流</span></a>
             </div>
           </div>
         </article>
@@ -172,20 +250,27 @@
       <div class="about">
         <div class="profile">
           <h3 data-en="Hi, I'm Vitorio.">你好，我是 Vitorio。</h3>
-          <p data-en="I develop industrial software. My work starts with a signal from a PLC and ends at the operator's desk. I care about reliable data delivery and interfaces that make sense on the shop floor.">我是一名工业软件开发者。从 PLC 读出一个信号，到操作员在屏幕上看到它，我关心数据能否稳定送达，也关心界面是否符合现场的操作习惯。</p>
+          <p data-en="My experience spans household products, ceramics and rail. Alongside architecture and project leadership, I develop sensor software, commission equipment and train plant teams.">我的项目横跨日化、陶瓷和轨道交通。除了统筹整厂方案，我也参与传感器二次开发、现场联调与操作培训。</p>
+          <dl class="metrics">
+            <div><dt data-en="Projects led">主导交付项目</dt><dd>5+ <span data-en="">个</span></dd></div>
+            <div><dt data-en="C# development">C# 开发</dt><dd>5+ <span data-en="yrs">年</span></dd></div>
+            <div><dt data-en="Network design & IT">网络设计与运维</dt><dd>3+ <span data-en="yrs">年</span></dd></div>
+          </dl>
           <dl class="skills">
-            <dt><svg class="icon"><use href="#chip"/></svg><span data-en="Connectivity">设备接入</span></dt><dd>Modbus · OPC UA · MQTT</dd>
-            <dt><svg class="icon"><use href="#data"/></svg><span data-en="Integration">业务集成</span></dt><dd>MySQL · SQL Server · MES</dd>
-            <dt><svg class="icon"><use href="#desktop"/></svg><span data-en="Desktop">桌面开发</span></dt><dd>C# · .NET · WPF</dd>
+            <dt><svg class="icon"><use href="#globe"/></svg><span data-en="Languages">工作语言</span></dt><dd data-en="Chinese · English (technical and project discussions)">中文 · 英语（技术交流与项目协调）</dd>
+            <dt><svg class="icon"><use href="#data"/></svg><span data-en="Integration">系统集成</span></dt><dd>ERP · MES · SCADA · Batch</dd>
+            <dt><svg class="icon"><use href="#chip"/></svg><span data-en="Industrial IoT">工业通信</span></dt><dd>Modbus RTU/TCP · OPC UA · MQTT</dd>
+            <dt><svg class="icon"><use href="#desktop"/></svg><span data-en="Software">软件开发</span></dt><dd data-en="C# · .NET · Python · AI-assisted coding">C# · .NET · Python · AI 辅助开发</dd>
+            <dt><svg class="icon"><use href="#layers"/></svg><span data-en="Infrastructure">部署运维</span></dt><dd data-en="Linux · Docker · Virtualization · CI/CD">Linux · Docker · 虚拟化 · CI/CD</dd>
           </dl>
         </div>
         <div class="terminal">
           <div class="term-head"><b>&gt;_</b> vitorio@industrial-edge <i></i></div>
           <div class="term-screen" role="log" aria-label="终端输出" data-label="Terminal output" tabindex="0">
             <div class="prompt">whoami</div>
-            <div>Vitorio <b>//</b> Industrial Software Engineer</div>
+            <div>Vitorio <b>//</b> Chief Engineer</div>
             <div class="prompt">skills</div>
-            <div>C# &nbsp; .NET &nbsp; WPF &nbsp; Python &nbsp; PowerShell<br>Modbus &nbsp; OPC UA &nbsp; MQTT &nbsp; MySQL &nbsp; SQL&nbsp;Server</div>
+            <div>Factory architecture · Project delivery<br>MOM · MES · SCADA · Batch · IoT<br>C# · .NET · WPF · Python · SQL</div>
           </div>
           <form class="command" hidden>
             <label for="command">~ $</label>
@@ -207,7 +292,7 @@
       <div class="contact">
         <div>
           <h3 data-en="Let's talk about your project.">聊聊你的项目<span>。</span></h3>
-          <p data-en="Working on data collection, SCADA or desktop software? I'd love to hear from you.">想交流工业数据采集、SCADA 或上位机软件的实现细节？欢迎来信。</p>
+          <p data-en="Let's discuss your factory architecture, MES rollout or production line upgrade.">如果你正在规划整厂数字化、实施 MES 或改造产线，欢迎来信交流。</p>
         </div>
         <div class="reach">
           <div class="address">
