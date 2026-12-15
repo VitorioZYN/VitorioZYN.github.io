@@ -1,1004 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VITORIO // 工业物理世界与智能软件融合者</title>
-  <meta name="description" content="Vitorio — 工业物理世界与智能软件融合者。工业数据采集、SCADA 系统、C#/.NET 桌面应用。">
-  <meta property="og:title" content="VITORIO // 工业物理世界与智能软件融合者">
-  <meta property="og:description" content="从 PLC 到界面的一整条链路。">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VITORIO // 工业软件开发者 · SCADA 与工业物联网</title>
+  <meta name="description" content="Vitorio 的工业软件作品集。用 C#、.NET 和 WPF 开发工业数据采集、边缘通信、SCADA 系统和桌面应用。">
+  <meta property="og:title" content="VITORIO // 工业软件开发者">
+  <meta property="og:description" content="从 PLC 到桌面应用，了解 Batch-SCADA 与 YK_IOT 的实现。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://vitoriozyn.github.io/assets/logo.png">
-  <meta name="theme-color" content="#04060d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2304060d'/%3E%3Ctext x='50' y='72' font-size='72' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2300eaff'%3EV%3C/text%3E%3C/svg%3E">
-  <script>document.documentElement.classList.add('js');</script>
-  <style>
-    :root {
-      --bg: #04060d;
-      --bg-2: #070b17;
-      --panel: rgba(8, 13, 26, 0.82);
-      --line: rgba(0, 234, 255, 0.22);
-      --line-strong: rgba(0, 234, 255, 0.55);
-      --cyan: #00eaff;
-      --pink: #ff2e97;
-      --yellow: #f7ef4b;
-      --green: #3dff9e;
-      --text: #dbe7f5;
-      --dim: #8fa3bd;
-      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Microsoft YaHei", monospace;
-      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      --cut: 16px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.75;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    ::selection { background: rgba(255, 46, 151, 0.4); color: #fff; }
-
-    /* ---------- 背景层 ---------- */
-    .bg-grid, .bg-scan, .bg-glow { position: fixed; inset: 0; pointer-events: none; z-index: -2; }
-    .bg-grid {
-      background-image:
-        linear-gradient(rgba(0, 234, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 234, 255, 0.055) 1px, transparent 1px);
-      background-size: 46px 46px;
-      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 30%, transparent 100%);
-    }
-    .bg-glow {
-      background:
-        radial-gradient(60vw 40vw at 12% -6%, rgba(0, 234, 255, 0.16), transparent 62%),
-        radial-gradient(50vw 40vw at 92% 8%, rgba(255, 46, 151, 0.14), transparent 62%),
-        radial-gradient(70vw 55vw at 50% 110%, rgba(0, 234, 255, 0.08), transparent 70%);
-    }
-    .bg-scan {
-      z-index: 60;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.028) 0px,
-        rgba(255, 255, 255, 0.028) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      opacity: 0.5;
-      mix-blend-mode: overlay;
-    }
-    .vignette {
-      position: fixed; inset: 0; pointer-events: none; z-index: 59;
-      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-    }
-    #bgCanvas { position: fixed; inset: 0; z-index: -1; opacity: 0.55; pointer-events: none; }
-
-    .wrap { width: min(1180px, 92vw); margin: 0 auto; }
-
-    /* ---------- 导航 ---------- */
-    header {
-      position: sticky; top: 0; z-index: 80;
-      background: rgba(4, 6, 13, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 18px; }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-family: var(--mono); font-weight: 700; letter-spacing: 2px;
-      font-size: 15px; white-space: nowrap;
-    }
-    .brand .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 10px var(--green);
-      animation: blink 2s steps(2) infinite;
-    }
-    .brand-logo { height: 32px; width: auto; display: block; filter: drop-shadow(0 0 10px rgba(0, 234, 255, 0.35)); }
-    .brand-tail { color: var(--cyan); font-size: 11px; letter-spacing: 1.5px; opacity: 0.85; }
-    .nav-links { display: flex; gap: 26px; font-family: var(--mono); font-size: 13px; letter-spacing: 1px; }
-    .nav-links a { color: var(--dim); position: relative; padding: 4px 0; transition: color 0.2s; }
-    .nav-links a::before { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--cyan); transition: width 0.25s; }
-    .nav-links a:hover { color: #fff; text-shadow: 0 0 12px rgba(0, 234, 255, 0.8); }
-    .nav-links a:hover::before { width: 100%; }
-    .nav-status {
-      font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px;
-      color: var(--green); border: 1px solid rgba(61, 255, 158, 0.35);
-      padding: 4px 10px; border-radius: 2px; white-space: nowrap;
-    }
-
-    /* ---------- 首屏 ---------- */
-    .hero {
-      min-height: calc(100vh - 64px);
-      display: grid; grid-template-columns: 1.15fr 0.85fr;
-      align-items: center; gap: 36px; padding: 56px 0 44px; position: relative;
-    }
-    .hero-kicker {
-      font-family: var(--mono); font-size: 12px; letter-spacing: 2.5px;
-      color: var(--cyan); margin: 0 0 18px;
-      display: inline-block; border-left: 2px solid var(--pink); padding-left: 10px;
-    }
-    .glitch {
-      position: relative; font-family: var(--mono); font-weight: 800;
-      font-size: clamp(58px, 11vw, 152px); line-height: 0.95; letter-spacing: 0.04em;
-      margin: 0 0 16px; color: #fff;
-      text-shadow: 0 0 26px rgba(0, 234, 255, 0.55); user-select: none;
-    }
-    .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
-    .glitch::before {
-      color: var(--pink); text-shadow: 2px 0 var(--cyan);
-      clip-path: inset(0 0 100% 0); animation: glitchTop 6s steps(1) infinite;
-    }
-    .glitch::after {
-      color: var(--cyan); text-shadow: -2px 0 var(--pink);
-      clip-path: inset(100% 0 0 0); animation: glitchBottom 6s steps(1) infinite;
-    }
-    @keyframes glitchTop {
-      0%, 82%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
-      83% { clip-path: inset(8% 0 62% 0); transform: translate(-4px, -2px); }
-      85% { clip-path: inset(22% 0 48% 0); transform: translate(4px, 1px); }
-      87% { clip-path: inset(4% 0 80% 0); transform: translate(-2px, 2px); }
-      89% { clip-path: inset(40% 0 34% 0); transform: translate(3px, -1px); }
-      91% { clip-path: inset(14% 0 70% 0); transform: translate(-3px, 1px); }
-      93% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
-    }
-    @keyframes glitchBottom {
-      0%, 78%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
-      79% { clip-path: inset(66% 0 12% 0); transform: translate(4px, 1px); }
-      81% { clip-path: inset(48% 0 32% 0); transform: translate(-4px, -1px); }
-      83% { clip-path: inset(78% 0 6% 0); transform: translate(2px, 2px); }
-      85% { clip-path: inset(56% 0 26% 0); transform: translate(-2px, 1px); }
-      87% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
-    }
-    .tagline {
-      font-size: clamp(17px, 2.4vw, 24px); font-weight: 600;
-      color: var(--text); margin: 6px 0 18px; min-height: 1.7em; letter-spacing: 1px;
-    }
-    .tagline .cursor {
-      display: inline-block; width: 0.6em; height: 1.05em;
-      background: var(--cyan); margin-left: 4px; vertical-align: -0.12em;
-      animation: blink 1s steps(2) infinite;
-    }
-    .lead { color: var(--dim); font-size: 15.5px; max-width: 640px; margin: 0 0 30px; }
-    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn {
-      font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px;
-      padding: 13px 22px; border: 1px solid var(--line-strong);
-      color: var(--cyan); background: rgba(0, 234, 255, 0.04);
-      position: relative; transition: all 0.2s;
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-    }
-    .btn:hover {
-      background: rgba(0, 234, 255, 0.14);
-      box-shadow: 0 0 24px rgba(0, 234, 255, 0.35), inset 0 0 16px rgba(0, 234, 255, 0.15);
-      transform: translateY(-2px);
-    }
-    .btn.primary {
-      background: linear-gradient(120deg, var(--cyan), #6ff7ff); color: #021018;
-      border-color: transparent; font-weight: 700; box-shadow: 0 0 26px rgba(0, 234, 255, 0.35);
-    }
-    .btn.primary:hover { box-shadow: 0 0 40px rgba(0, 234, 255, 0.55); }
-    .btn.pink { color: var(--pink); border-color: rgba(255, 46, 151, 0.55); background: rgba(255, 46, 151, 0.06); }
-    .btn.pink:hover { background: rgba(255, 46, 151, 0.16); box-shadow: 0 0 24px rgba(255, 46, 151, 0.35); }
-
-    .hud {
-      position: relative; aspect-ratio: 1; width: min(430px, 36vw);
-      margin-left: auto; display: grid; place-items: center; opacity: 0.95;
-    }
-    .hud .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(0, 234, 255, 0.28); }
-    .hud .r1 { inset: 2%; border-style: dashed; animation: spin 40s linear infinite; }
-    .hud .r2 { inset: 16%; border-color: rgba(255, 46, 151, 0.3); animation: spin 26s linear infinite reverse; }
-    .hud .r3 { inset: 30%; border-style: dotted; animation: spin 18s linear infinite; }
-    .hud .sweep {
-      position: absolute; inset: 16%; border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 234, 255, 0.35) 20deg, transparent 42deg);
-      animation: spin 7s linear infinite;
-      -webkit-mask-image: radial-gradient(circle, transparent 0 38%, #000 40%, #000 70%, transparent 72%);
-      mask-image: radial-gradient(circle, transparent 0 38%, #000 40%, #000 70%, transparent 72%);
-    }
-    .hud .core {
-      position: relative; z-index: 2; width: 36%; aspect-ratio: 1; border-radius: 50%;
-      display: grid; place-items: center;
-      border: 1px solid var(--line-strong);
-      background: radial-gradient(circle at 50% 40%, rgba(0, 234, 255, 0.18), rgba(4, 6, 13, 0.9) 70%);
-      box-shadow: 0 0 40px rgba(0, 234, 255, 0.2), inset 0 0 30px rgba(255, 46, 151, 0.12);
-    }
-    .hud .core img { width: 84%; height: auto; display: block; filter: drop-shadow(0 0 8px rgba(0, 234, 255, 0.55)); }
-    .hud .hud-label {
-      position: absolute; font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
-      color: var(--cyan); opacity: 0.8;
-      padding: 3px 8px; border: 1px solid var(--line);
-      background: rgba(4, 6, 13, 0.7);
-    }
-    .hud .l1 { top: 4%; left: 16%; color: var(--pink); border-color: rgba(255, 46, 151, 0.35); }
-    .hud .l2 { top: 30%; right: -2%; }
-    .hud .l3 { bottom: 8%; left: 6%; }
-    .hud .l4 { bottom: 26%; right: 10%; color: var(--yellow); border-color: rgba(247, 239, 75, 0.3); }
-    .hud .cross { position: absolute; background: var(--line-strong); }
-    .hud .cross.h { left: -2%; right: -2%; top: 50%; height: 1px; opacity: 0.35; }
-    .hud .cross.v { top: -2%; bottom: -2%; left: 50%; width: 1px; opacity: 0.35; }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: #05080f; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--cyan), var(--pink)); border-radius: 0; }
-
-    /* ---------- 跑马灯 ---------- */
-    .ticker {
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      background: rgba(0, 234, 255, 0.035);
-      overflow: hidden; white-space: nowrap;
-      font-family: var(--mono); font-size: 12px; letter-spacing: 2.5px; color: var(--dim);
-      padding: 12px 0;
-    }
-    .ticker-track { display: inline-flex; gap: 34px; animation: ticker 34s linear infinite; padding-left: 34px; }
-    .ticker-track span i { color: var(--pink); font-style: normal; }
-    .ticker:hover .ticker-track { animation-play-state: paused; }
-    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    /* ---------- 通用 section ---------- */
-    section { padding: 78px 0; }
-    .sec-head {
-      display: flex; align-items: baseline; gap: 18px; margin-bottom: 34px;
-      border-bottom: 1px solid var(--line); padding-bottom: 16px;
-    }
-    .sec-index {
-      font-family: var(--mono); font-size: clamp(34px, 5vw, 52px); font-weight: 800;
-      color: transparent; -webkit-text-stroke: 1px rgba(0, 234, 255, 0.55); line-height: 1;
-    }
-    .sec-title { flex: 1; }
-    .sec-title h2 { margin: 0; font-size: clamp(22px, 3.2vw, 32px); letter-spacing: 2px; }
-    .sec-title h2 em {
-      font-family: var(--mono); font-style: normal; font-size: 0.5em;
-      color: var(--cyan); letter-spacing: 3px; margin-left: 10px;
-      text-shadow: 0 0 14px rgba(0, 234, 255, 0.6);
-    }
-    .sec-note { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; color: var(--dim); white-space: nowrap; }
-
-    /* ---------- 终端 ---------- */
-    .terminal {
-      background: rgba(5, 9, 18, 0.86);
-      border: 1px solid var(--line);
-      box-shadow: 0 0 40px rgba(0, 234, 255, 0.08), inset 0 0 60px rgba(0, 234, 255, 0.03);
-      font-family: var(--mono);
-    }
-    .term-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 10px 14px; border-bottom: 1px solid var(--line);
-      background: rgba(0, 234, 255, 0.05);
-    }
-    .term-bar .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .dot.red { background: #ff5f57; }
-    .dot.yel { background: #febc2e; }
-    .dot.grn { background: #28c840; }
-    .term-title { margin-left: 10px; font-size: 11.5px; color: var(--dim); letter-spacing: 1px; }
-    .term-body { padding: 22px 24px; font-size: 14px; line-height: 2; }
-    .term-body .ln { white-space: pre-wrap; }
-    .term-body .prompt { color: var(--pink); }
-    .term-body .cmd { color: var(--text); }
-    .term-body .out { color: var(--dim); padding-left: 18px; }
-    .term-body .out strong { color: var(--cyan); font-weight: 600; }
-    .term-body .out em { color: var(--yellow); font-style: normal; }
-    .term-body .ok:after { content: "▌"; color: var(--cyan); animation: blink 1.1s steps(2) infinite; }
-
-    .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 26px; }
-    .about-side { display: flex; flex-direction: column; gap: 14px; }
-    .fact {
-      border: 1px solid var(--line); background: var(--panel);
-      padding: 15px 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
-      font-family: var(--mono); font-size: 12.5px; letter-spacing: 1px;
-    }
-    .fact span:first-child { color: var(--dim); }
-    .fact span:last-child { color: var(--cyan); text-align: right; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .chip {
-      font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
-      padding: 5px 10px; border: 1px solid rgba(0, 234, 255, 0.22);
-      color: var(--dim); background: rgba(0, 234, 255, 0.03); transition: all 0.2s;
-    }
-    .chip:hover { color: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 14px rgba(0, 234, 255, 0.25); }
-
-    /* ---------- 项目卡片 ---------- */
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
-    .card {
-      position: relative; padding: 1px;
-      background: linear-gradient(135deg, rgba(0, 234, 255, 0.45), rgba(255, 46, 151, 0.3) 55%, rgba(0, 234, 255, 0.25));
-      clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-      transition: filter 0.25s, transform 0.25s;
-    }
-    .card:hover { filter: drop-shadow(0 0 22px rgba(0, 234, 255, 0.4)); transform: translateY(-4px); }
-    .card-inner {
-      background: linear-gradient(180deg, rgba(8, 13, 26, 0.97), rgba(4, 7, 14, 0.97));
-      clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-      height: 100%; display: flex; flex-direction: column;
-    }
-    .card-media { position: relative; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid var(--line); background: #05080f; }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s, filter 0.5s; }
-    .card:hover .card-media img { transform: scale(1.04); filter: saturate(1.25) contrast(1.08); }
-    .card-media::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 45%, rgba(4, 6, 13, 0.75)); pointer-events: none;
-    }
-    .card-media .media-tag {
-      position: absolute; left: 14px; bottom: 12px; z-index: 2;
-      font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
-      color: var(--cyan); border: 1px solid var(--line-strong);
-      padding: 3px 8px; background: rgba(4, 6, 13, 0.8);
-    }
-    /* 图片轮播 */
-    .carousel { touch-action: pan-y; cursor: grab; }
-    .carousel.dragging { cursor: grabbing; }
-    .carousel:focus-visible { outline: 1px solid var(--cyan); outline-offset: -1px; }
-    .carousel-track {
-      display: flex; height: 100%;
-      transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-      will-change: transform;
-    }
-    .carousel-track img {
-      flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover;
-      user-select: none; -webkit-user-drag: none;
-    }
-    .carousel-btn {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-      width: 30px; height: 30px; padding: 0;
-      display: grid; place-items: center;
-      border: 1px solid var(--line-strong); border-radius: 50%;
-      background: rgba(4, 6, 13, 0.72); color: var(--cyan);
-      font-family: var(--mono); font-size: 18px; line-height: 1;
-      cursor: pointer; opacity: 0.55;
-      transition: opacity 0.2s, box-shadow 0.2s;
-    }
-    .carousel-btn:hover, .carousel-btn:focus-visible { opacity: 1; box-shadow: 0 0 14px rgba(0, 234, 255, 0.45); }
-    .carousel-btn.prev { left: 10px; }
-    .carousel-btn.next { right: 10px; }
-    .carousel-count {
-      position: absolute; right: 12px; bottom: 10px; z-index: 2;
-      font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
-      color: var(--cyan); background: rgba(4, 6, 13, 0.78);
-      border: 1px solid var(--line); padding: 2px 7px;
-    }
-    .carousel-dots { display: flex; justify-content: center; gap: 8px; padding: 10px 0 0; }
-    .carousel-dots button {
-      width: 7px; height: 7px; padding: 0; border-radius: 50%;
-      border: 1px solid var(--cyan); background: transparent; cursor: pointer;
-      opacity: 0.45; transition: all 0.2s;
-    }
-    .carousel-dots button.active { background: var(--cyan); opacity: 1; box-shadow: 0 0 8px var(--cyan); }
-    .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .card-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; color: var(--dim);
-    }
-    .card-meta .id { color: var(--pink); }
-    .card h3 { margin: 2px 0 0; font-size: 22px; letter-spacing: 1px; }
-    .card h3 span { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-left: 8px; letter-spacing: 1px; }
-    .card p { margin: 0; color: var(--dim); font-size: 14px; }
-    .bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-    .bullets li { position: relative; padding-left: 16px; font-size: 13.5px; color: var(--dim); }
-    .bullets li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); }
-    .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .tag {
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px;
-      padding: 3px 8px; color: #7fe9ff; background: rgba(0, 234, 255, 0.07);
-      border: 1px solid rgba(0, 234, 255, 0.16);
-    }
-    .link {
-      font-family: var(--mono); font-size: 12px; letter-spacing: 2px;
-      color: var(--cyan); margin-top: 6px; display: inline-flex; gap: 6px; align-items: center;
-    }
-    .link:hover { text-shadow: 0 0 14px var(--cyan); }
-
-    /* ---------- 联系 ---------- */
-    .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: stretch; }
-    .contact-panel {
-      border: 1px solid var(--line); background: var(--panel);
-      padding: 30px 28px; position: relative;
-      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
-    }
-    .contact-panel h3 { margin: 0 0 10px; font-size: 24px; letter-spacing: 1.5px; }
-    .contact-panel h3 span { color: var(--pink); }
-    .contact-panel p { margin: 0 0 22px; color: var(--dim); font-size: 14.5px; }
-    .contact-panel .cta { margin-bottom: 22px; }
-    .email-line { font-family: var(--mono); font-size: 13px; color: var(--dim); }
-    .email-line a { color: var(--cyan); border-bottom: 1px dashed rgba(0, 234, 255, 0.45); }
-    .email-line a:hover { text-shadow: 0 0 12px var(--cyan); }
-
-    /* 可选段落（时间线/视频）基础样式，方便以后粘贴回来 */
-    .timeline { position: relative; margin: 0; padding: 4px 0 4px 26px; list-style: none; }
-    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--cyan), var(--pink), transparent); }
-    .timeline li { position: relative; padding: 0 0 24px 8px; }
-    .timeline li::before { content: ""; position: absolute; left: -26px; top: 8px; width: 12px; height: 12px; border: 2px solid var(--cyan); background: var(--bg); transform: rotate(45deg); }
-    .tl-time { font-family: var(--mono); font-size: 12px; color: var(--pink); letter-spacing: 1px; }
-    .tl-title { font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
-    .tl-desc { margin: 0; color: var(--dim); font-size: 14px; }
-    .video-box { border: 1px solid var(--line); padding: 24px; background: var(--panel); }
-
-    footer {
-      border-top: 1px solid var(--line); margin-top: 20px; padding: 26px 0 34px;
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
-      font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.5px; color: var(--dim);
-    }
-    footer b { color: var(--cyan); font-weight: 600; }
-
-    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .js .reveal.is-in { opacity: 1; transform: none; }
-
-    @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 40px; }
-      .hud { display: none; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .nav-status { display: none; }
-    }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .brand-logo { height: 26px; }
-      .brand-tail { display: none; }
-      .glitch { font-size: clamp(48px, 16vw, 80px); }
-      section { padding: 56px 0; }
-      .sec-head { gap: 12px; }
-      .sec-note { display: none; }
-      .term-body { padding: 16px; font-size: 13px; }
-    }
-
-  </style>
+  <meta property="og:image" content="https://vitoriozyn.github.io/assets/hero.webp">
+  <meta name="theme-color" content="#060b10">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="bg-grid"></div>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="bg-scan" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
-
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 1C5.92 1 1 5.98 1 12.12c0 4.91 3.15 9.08 7.52 10.55.55.1.75-.24.75-.54l-.01-2.08c-3.06.67-3.7-1.49-3.7-1.49-.5-1.28-1.22-1.62-1.22-1.62-1-.69.08-.67.08-.67 1.1.08 1.68 1.15 1.68 1.15.98 1.7 2.58 1.21 3.21.92.1-.72.38-1.2.7-1.48-2.44-.28-5.01-1.24-5.01-5.5 0-1.22.42-2.21 1.13-2.99-.11-.28-.49-1.41.11-2.95 0 0 .93-.3 3.03 1.14A10.33 10.33 0 0 1 12 6.19c.94 0 1.87.13 2.75.37 2.1-1.44 3.02-1.14 3.02-1.14.6 1.54.22 2.67.11 2.95.71.78 1.13 1.77 1.13 2.99 0 4.27-2.58 5.21-5.03 5.49.4.35.75 1.02.75 2.06l-.01 3.22c0 .3.2.65.76.54A11.12 11.12 0 0 0 23 12.12C23 5.98 18.08 1 12 1Z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zM2 5l10 8 10-8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.6 16 4.6 16 0v-13M4 12c0 4.6 16 4.6 16 0"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><path d="M2 3.5h20v13H2zM12 17v4m-5 0h10M6 8l2 2-2 2m5 0h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-en="Skip to content">跳到主要内容</a>
   <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="Vitorio 首页">
-        <span class="dot"></span>
-        <img class="brand-logo" src="assets/logo.png" alt="VITORIO">
-        <span class="brand-tail">// PORTFOLIO</span>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Vitorio">
+        <img src="assets/mark.svg" width="45" height="38" alt="">
+        <img src="assets/wordmark.svg" width="113" height="15" alt="VITORIO">
       </a>
-      <nav class="nav-links">
-        <a href="#about">01 // 关于</a>
-        <a href="#projects">02 // 项目</a>
-        <a href="#contact">03 // 联系</a>
+      <nav id="nav" aria-label="站内导航" data-label="Navigation">
+        <a href="#home" aria-current="location" data-en="Home">首页</a>
+        <a href="#projects" data-en="Projects">项目展示</a>
+        <a href="#about" data-en="About">关于我</a>
+        <a href="#contact" data-en="Contact">联系方式</a>
       </nav>
-      <div class="nav-status">SYS.ONLINE</div>
+      <div class="utilities">
+        <button id="language" hidden aria-label="Switch to English" data-label="切换到中文">
+          <span>中</span><i>/</i><span>EN</span>
+        </button>
+        <a class="github" href="https://github.com/VitorioZYN" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon"><use href="#external"/></svg>
+        </a>
+        <button id="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="导航菜单" data-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
-
-  <main class="wrap">
-
-    <!-- ===================== 首屏 ===================== -->
-    <section class="hero">
-      <div>
-        <p class="hero-kicker">[ PROFILE_01 ] // INDUSTRIAL × SOFTWARE</p>
-        <h1 class="glitch" data-text="VITORIO">VITORIO</h1>
-        <p class="tagline"><span id="tagline"></span><span class="cursor" aria-hidden="true"></span></p>
-        <p class="lead">
-          从 PLC 到界面的一整条链路——做工业数据采集、边缘通信、MES 集成与桌面客户端，
-          把现场设备的数据接进业务系统，再变成工程师每天愿意用的界面。
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#projects">进入项目 ↓</a>
-          <a class="btn" href="https://github.com/VitorioZYN" target="_blank" rel="noopener">GITHUB ↗</a>
-          <a class="btn pink" href="#contact">发送信号 ✉</a>
-        </div>
-      </div>
-      <div class="hud" aria-hidden="true">
-        <div class="cross h"></div><div class="cross v"></div>
-        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-        <div class="sweep"></div>
-        <div class="core"><img src="assets/logo.png" alt=""></div>
-        <span class="hud-label l1">MODBUS</span>
-        <span class="hud-label l2">OPC UA</span>
-        <span class="hud-label l3">MQTT</span>
-        <span class="hud-label l4">MES / WINCC</span>
-      </div>
-    </section>
-
-    <!-- ===================== 跑马灯 ===================== -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>C# <i>·</i> .NET <i>·</i> WPF <i>·</i> MQTT <i>·</i> MODBUS <i>·</i> OPC UA <i>·</i> MYSQL <i>·</i> SQL SERVER <i>·</i> SERILOG <i>·</i> WINCC <i>·</i> MES <i>·</i> WMS <i>·</i> PYTHON <i>·</i> POWERSHELL <i>·</i>&nbsp;</span>
-        <span>C# <i>·</i> .NET <i>·</i> WPF <i>·</i> MQTT <i>·</i> MODBUS <i>·</i> OPC UA <i>·</i> MYSQL <i>·</i> SQL SERVER <i>·</i> SERILOG <i>·</i> WINCC <i>·</i> MES <i>·</i> WMS <i>·</i> PYTHON <i>·</i> POWERSHELL <i>·</i>&nbsp;</span>
-      </div>
-    </div>
-
-    <!-- ===================== 关于 ===================== -->
-    <section id="about">
-      <div class="sec-head reveal">
-        <div class="sec-index">01</div>
-        <div class="sec-title"><h2>关于我 <em>// ABOUT</em></h2></div>
-        <div class="sec-note">SIGNAL_STRENGTH: 100%</div>
-      </div>
-      <div class="about-grid">
-        <div class="terminal reveal">
-          <div class="term-bar">
-            <span class="dot red"></span><span class="dot yel"></span><span class="dot grn"></span>
-            <span class="term-title">vitorio@industrial-edge:~$</span>
-          </div>
-          <div class="term-body">
-            <div class="ln"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
-            <div class="ln out">Vitorio</div>
-            <div class="ln"><span class="prompt">$</span> <span class="cmd">cat mission.txt</span></div>
-            <div class="ln out"><strong>工业物理世界与智能软件融合者</strong></div>
-            <div class="ln"><span class="prompt">$</span> <span class="cmd">ls skills/</span></div>
-            <div class="ln out"><strong>C#</strong> <strong>.NET</strong> <strong>WPF</strong> <strong>MQTT</strong> <strong>Modbus</strong> <strong>OPC UA</strong> <strong>MySQL</strong> <strong>SQL Server</strong> <strong>Python</strong> <strong>PowerShell</strong></div>
-            <div class="ln"><span class="prompt">$</span> <span class="cmd">echo $FOCUS</span></div>
-            <div class="ln out">现场设备采集 &nbsp;→&nbsp; 消息通信 &nbsp;→&nbsp; 业务集成 &nbsp;→&nbsp; 桌面交互</div>
-            <div class="ln"><span class="prompt">$</span> <span class="cmd">echo $STATUS</span></div>
-            <div class="ln out ok">开放交流 / OPEN TO TALK</div>
+  <main id="main">
+    <section id="home" class="hero">
+      <img class="scene" src="assets/hero.webp" alt="" fetchpriority="high" width="1881" height="836">
+      <canvas id="rain" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="eyebrow" lang="en"><i class="slashes"></i>Industrial Software Engineer</div>
+          <h1><img src="assets/logo.png" width="1200" height="379" alt="Vitorio"></h1>
+          <p class="mission" data-en="Connecting machines and software">工业物理世界与智能软件融合者</p>
+          <p class="lead">
+            <span data-en="I connect factory equipment to MES through edge services.">专注工业数据采集、边缘通信与 MES 集成。</span>
+            <span data-en="I build C# and .NET desktop tools for plant engineers.">用 C# 和 .NET 做工程师用得顺手的桌面应用。</span>
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects"><span data-en="View projects">查看项目</span><svg class="icon"><use href="#arrow"/></svg></a>
+            <a class="btn secondary" href="#contact"><svg class="icon"><use href="#mail"/></svg><span data-en="Contact me">联系我</span></a>
           </div>
         </div>
-        <div class="about-side">
-          <div class="fact reveal"><span>FOCUS</span><span>工业数据采集 / SCADA</span></div>
-          <div class="fact reveal"><span>STACK</span><span>C# · .NET · WPF</span></div>
-          <div class="fact reveal"><span>PROTOCOL</span><span>Modbus · OPC UA</span></div>
-          <div class="fact reveal"><span>BUS</span><span>MQTT</span></div>
-          <div class="fact reveal"><span>CONTACT</span><span>504093361@qq.com</span></div>
-          <div class="chips reveal">
-            <span class="chip">C#</span><span class="chip">.NET</span><span class="chip">WPF</span>
-            <span class="chip">MQTT</span><span class="chip">Modbus</span><span class="chip">OPC UA</span>
-            <span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">Python</span>
-            <span class="chip">PowerShell</span>
+        <div class="hero-foot">
+          <a class="scroll" href="#projects" aria-label="向下浏览项目" data-label="Scroll to projects">
+            <svg viewBox="0 0 18 28" aria-hidden="true"><rect x="1" y="1" width="16" height="26" rx="8"/><path d="M9 6v6"/></svg>Scroll down
+          </a>
+          <div class="telemetry">
+            <span class="online"><i></i>System online</span>
+            <span id="clock" hidden>UTC+8 <time>00:00:00</time></span>
+            <button id="motion" hidden type="button" aria-label="页面动效" data-label="Page motion" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                <path class="play" d="M6 3l15 9-15 9z"/>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 项目 ===================== -->
-    <section id="projects">
-      <div class="sec-head reveal">
-        <div class="sec-index">02</div>
-        <div class="sec-title"><h2>项目 <em>// PROJECTS</em></h2></div>
-        <div class="sec-note">DEPLOYMENTS: 02</div>
+    <section class="wrap section" id="projects">
+      <div class="section-title">
+        <h2 data-en="Projects">精选项目</h2>
+        <span class="en-name">Projects</span><i class="rule"></i>
+        <a class="text-link" href="https://github.com/VitorioZYN?tab=repositories" target="_blank" rel="noopener">
+          <span data-en="All repos">全部仓库</span><svg class="icon"><use href="#external"/></svg>
+        </a>
       </div>
       <div class="projects">
-
-        <article class="card reveal">
-          <div class="card-inner">
-            <div class="card-media carousel" data-carousel aria-label="Batch-SCADA 项目截图">
-              <div class="carousel-track">
-                <img src="assets/placeholder.svg" alt="Batch-SCADA 项目截图 1（占位图）" loading="lazy">
-                <img src="assets/placeholder-2.svg" alt="Batch-SCADA 项目截图 2（占位图）" loading="lazy">
-                <img src="assets/placeholder-3.svg" alt="Batch-SCADA 项目截图 3（占位图）" loading="lazy">
-              </div>
-              <span class="media-tag">SCREENSHOT // 01</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span class="id">ID_01</span><span>SCADA PLATFORM</span></div>
-              <h3>Batch-SCADA<span>批量生产数据采集与调度系统</span></h3>
-              <p>多端桌面应用 + 边缘采集 + MES 集成。</p>
-              <ul class="bullets">
-                <li>4 个 WPF 桌面端：中央看板、称重操作台、WMS 收货、采集器界面</li>
-                <li>Collector.Edge：Modbus / OPC UA 采集 → MQTT 发布</li>
-                <li>MQTT 标准流 / retained 快照 / 设备状态；断线重连与幂等处理</li>
-                <li>MySQL、SQL Server（WinCC 只读）、MES 接口集成与 Excel 报表</li>
-              </ul>
-              <div class="tags">
-                <span class="tag">C#</span><span class="tag">.NET</span><span class="tag">WPF</span>
-                <span class="tag">MQTT</span><span class="tag">Modbus</span><span class="tag">OPC UA</span>
-              </div>
-              <a class="link" href="https://github.com/VitorioZYN/Batch-SCADA" target="_blank" rel="noopener">VIEW REPO ↗</a>
+        <article class="project">
+          <div class="cover">
+            <img src="assets/batch.webp" width="1817" height="866" loading="lazy" alt="Batch-SCADA 工业控制室概念插画" data-alt="Concept art of a SCADA control room">
+            <span>01 <i>//</i> SCADA</span>
+          </div>
+          <div class="project-body">
+            <h3>Batch-SCADA</h3>
+            <p data-en="A batch production system connecting data collection and scheduling with weighing, receiving and a central dashboard.">批量生产数据采集与调度系统，连接现场采集、称重操作、仓库收货与中央看板。</p>
+            <ul class="tags"><li>C#</li><li>.NET</li><li>WPF</li><li>Modbus</li><li>OPC UA</li><li>MQTT</li></ul>
+            <div class="project-links">
+              <details>
+                <summary><span data-en="Project details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
+                <div class="info">
+                  <h4 data-en="From PLCs to the desktop">从 PLC 到桌面</h4>
+                  <ol class="flow"><li>PLC</li><li>Collector.Edge</li><li>MQTT</li><li>WPF</li></ol>
+                  <dl>
+                    <dt data-en="Collect and publish">采集与发布</dt>
+                    <dd data-en="Collector.Edge reads device values over Modbus and OPC UA. It publishes MQTT streams, retained snapshots and device status.">Collector.Edge 通过 Modbus 和 OPC UA 读取设备数据，再通过 MQTT 发布标准数据流、保留快照和设备状态。</dd>
+                    <dt data-en="Handle interruptions">应对断线</dt>
+                    <dd data-en="The collector reconnects after an interruption. Idempotent processing prevents duplicate messages from causing duplicate operations.">连接中断后自动重连，配合幂等处理，避免同一条消息重复触发业务操作。</dd>
+                    <dt data-en="Support four workstations">适配四种工作场景</dt>
+                    <dd data-en="Four WPF clients serve the central dashboard, weighing station, WMS receiving desk and collector UI. The system integrates with MES, MySQL and read-only WinCC data in SQL Server, and exports Excel reports.">四个 WPF 客户端分别服务于中央看板、称重操作台、WMS 收货和采集器操作。系统对接 MES 和 MySQL，通过 SQL Server 只读访问 WinCC 数据，并支持导出 Excel 报表。</dd>
+                  </dl>
+                </div>
+              </details>
+              <a class="text-link" href="mailto:504093361@qq.com?subject=Batch-SCADA"><svg class="icon"><use href="#mail"/></svg><span data-en="Email me">邮件交流</span></a>
             </div>
           </div>
         </article>
 
-        <article class="card reveal">
-          <div class="card-inner">
-            <div class="card-media carousel" data-carousel aria-label="YK_IOT 项目截图">
-              <div class="carousel-track">
-                <img src="assets/placeholder.svg" alt="YK_IOT 项目截图 1（占位图）" loading="lazy">
-                <img src="assets/placeholder-2.svg" alt="YK_IOT 项目截图 2（占位图）" loading="lazy">
-              </div>
-              <span class="media-tag">SCREENSHOT // 02</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span class="id">ID_02</span><span>IOT</span></div>
-              <h3>YK_IOT<span>物联网相关项目</span></h3>
-              <p>个人 IoT 项目，C# 实现。</p>
-              <div class="tags">
-                <span class="tag">C#</span><span class="tag">IoT</span>
-              </div>
-              <a class="link" href="https://github.com/VitorioZYN/YK_IOT" target="_blank" rel="noopener">VIEW REPO ↗</a>
+        <article class="project">
+          <div class="cover">
+            <img src="assets/iot.webp" width="1817" height="866" loading="lazy" alt="YK_IOT 工业网关概念插画" data-alt="Concept art of an industrial IoT gateway">
+            <span>02 <i>//</i> IoT</span>
+          </div>
+          <div class="project-body">
+            <h3>YK_IOT</h3>
+            <p data-en="A personal C# IoT project exploring device simulation, edge collection, message consumers and desktop monitoring.">用 C# 实现的个人物联网项目，涵盖设备模拟、边缘采集、消息消费和桌面监控。</p>
+            <ul class="tags"><li>C#</li><li>.NET</li><li>IoT</li><li>Kafka</li><li>SCADA</li></ul>
+            <div class="project-links">
+              <details>
+                <summary><span data-en="Project details">项目详情</span><svg class="icon"><use href="#arrow"/></svg></summary>
+                <div class="info">
+                  <h4 data-en="Explore the source by module">按模块阅读源码</h4>
+                  <dl class="modules">
+                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/DeviceSimulator" target="_blank" rel="noopener">DeviceSimulator ↗</a></dt>
+                    <dd data-en="Start here to explore how the project simulates a device.">从设备模拟器入手，了解项目如何模拟现场设备。</dd>
+                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/Collector.Edge" target="_blank" rel="noopener">Collector.Edge ↗</a></dt>
+                    <dd data-en="Explore the edge collector's configuration, processing and message publishing modules.">查看边缘采集器的配置、数据处理与消息发布模块。</dd>
+                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/KafkaConsumer" target="_blank" rel="noopener">KafkaConsumer ↗</a></dt>
+                    <dd data-en="See how a consumer reads Kafka messages. Compare it with MesConsumer.">查看 Kafka 消费端的实现，也可以与仓库中的 MesConsumer 对照阅读。</dd>
+                    <dt><a href="https://github.com/VitorioZYN/YK_IOT/tree/master/YK_SCADA" target="_blank" rel="noopener">YK_SCADA ↗</a></dt>
+                    <dd data-en="Explore the desktop views and the view models behind them.">通过 Views 和 ViewModel 目录了解桌面界面的组织方式。</dd>
+                  </dl>
+                </div>
+              </details>
+              <a class="text-link" href="https://github.com/VitorioZYN/YK_IOT" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#external"/></svg>
+              </a>
             </div>
           </div>
         </article>
-
-        <article class="card reveal">
-          <div class="card-inner">
-            <div class="card-media">
-              <img src="assets/placeholder.svg" alt="更多项目占位图" loading="lazy">
-              <span class="media-tag">MORE // GITHUB</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta"><span class="id">ID_03</span><span>NEXT</span></div>
-              <h3>更多项目<span>持续更新</span></h3>
-              <p>更多代码与实验都在 GitHub 上。</p>
-              <div class="tags">
-                <span class="tag">GITHUB</span><span class="tag">ONGOING</span>
-              </div>
-              <a class="link" href="https://github.com/VitorioZYN" target="_blank" rel="noopener">ALL REPOS ↗</a>
-            </div>
-          </div>
-        </article>
-
       </div>
     </section>
 
-    <!-- ===================== 联系 ===================== -->
-    <section id="contact">
-      <div class="sec-head reveal">
-        <div class="sec-index">03</div>
-        <div class="sec-title"><h2>联系 <em>// CONTACT</em></h2></div>
-        <div class="sec-note">CHANNEL: OPEN</div>
+    <section class="wrap section" id="about">
+      <div class="section-title">
+        <h2 data-en="About me">关于我</h2>
+        <span class="en-name">About</span><i class="rule"></i>
       </div>
-      <div class="contact-grid">
-        <div class="contact-panel reveal">
-          <h3>有项目、想法，或者想聊聊实现细节<span>。</span></h3>
-          <p>对工业数据采集、SCADA 系统、上位机软件有兴趣，欢迎来信。</p>
-          <div class="cta">
-            <a class="btn primary" href="mailto:504093361@qq.com">SEND SIGNAL ✉</a>
-            <a class="btn" href="https://github.com/VitorioZYN" target="_blank" rel="noopener">GITHUB ↗</a>
-          </div>
-          <div class="email-line">MAIL: <a href="mailto:504093361@qq.com">504093361@qq.com</a></div>
+      <div class="about">
+        <div class="profile">
+          <h3 data-en="Hi, I'm Vitorio.">你好，我是 Vitorio。</h3>
+          <p data-en="I develop industrial software. My work starts with a signal from a PLC and ends at the operator's desk. I care about reliable data delivery and interfaces that make sense on the shop floor.">我是一名工业软件开发者。从 PLC 读出一个信号，到操作员在屏幕上看到它，我关心数据能否稳定送达，也关心界面是否符合现场的操作习惯。</p>
+          <dl class="skills">
+            <dt><svg class="icon"><use href="#chip"/></svg><span data-en="Connectivity">设备接入</span></dt><dd>Modbus · OPC UA · MQTT</dd>
+            <dt><svg class="icon"><use href="#data"/></svg><span data-en="Integration">业务集成</span></dt><dd>MySQL · SQL Server · MES</dd>
+            <dt><svg class="icon"><use href="#desktop"/></svg><span data-en="Desktop">桌面开发</span></dt><dd>C# · .NET · WPF</dd>
+          </dl>
         </div>
-        <div class="terminal reveal">
-          <div class="term-bar">
-            <span class="dot red"></span><span class="dot yel"></span><span class="dot grn"></span>
-            <span class="term-title">transmission.log</span>
+        <div class="terminal">
+          <div class="term-head"><b>&gt;_</b> vitorio@industrial-edge <i></i></div>
+          <div class="term-screen" role="log" aria-label="终端输出" data-label="Terminal output" tabindex="0">
+            <div class="prompt">whoami</div>
+            <div>Vitorio <b>//</b> Industrial Software Engineer</div>
+            <div class="prompt">skills</div>
+            <div>C# &nbsp; .NET &nbsp; WPF &nbsp; Python &nbsp; PowerShell<br>Modbus &nbsp; OPC UA &nbsp; MQTT &nbsp; MySQL &nbsp; SQL&nbsp;Server</div>
           </div>
-          <div class="term-body">
-            <div class="ln"><span class="prompt">[TX]</span> <span class="cmd">handshake</span></div>
-            <div class="ln out">&gt; transport: <strong>SMTP / QQ MAIL</strong></div>
-            <div class="ln out">&gt; destination: <strong>504093361@qq.com</strong></div>
-            <div class="ln out">&gt; source: <strong>no secrets, plain text</strong></div>
-            <div class="ln"><span class="prompt">[RX]</span> <span class="cmd">waiting...</span></div>
-            <div class="ln out ok">READY</div>
+          <form class="command" hidden>
+            <label for="command">~ $</label>
+            <input id="command" type="text" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="输入终端命令" data-label="Terminal command" placeholder="输入 help 查看命令" data-placeholder="Type help">
+            <button aria-label="执行命令" data-label="Run command">↵</button>
+          </form>
+          <div class="shortcuts" hidden>
+            <button>help</button><button>projects</button><button>contact</button><button>clear</button>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="wrap section" id="contact">
+      <div class="section-title">
+        <h2 data-en="Contact">联系方式</h2>
+        <span class="en-name">Contact</span><i class="rule"></i>
+      </div>
+      <div class="contact">
+        <div>
+          <h3 data-en="Let's talk about your project.">聊聊你的项目<span>。</span></h3>
+          <p data-en="Working on data collection, SCADA or desktop software? I'd love to hear from you.">想交流工业数据采集、SCADA 或上位机软件的实现细节？欢迎来信。</p>
+        </div>
+        <div class="reach">
+          <div class="address">
+            <a href="mailto:504093361@qq.com">504093361@qq.com</a>
+            <button type="button" id="copy-email" hidden aria-label="复制邮箱" data-label="Copy email address">
+              <svg class="icon"><use href="#copy"/></svg><span data-en="Copy">复制</span>
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="mailto:504093361@qq.com"><svg class="icon"><use href="#mail"/></svg><span data-en="Email me">发送邮件</span></a>
+            <a class="btn secondary" href="https://github.com/VitorioZYN" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <footer class="wrap">
-    <span><b>VITORIO</b> // PORTFOLIO 2026</span>
-    <span>VISITS // <b id="visitCount" title="累计访问次数（同一浏览器会话内刷新不重复计数）">—</b></span>
-    <span>HOSTED ON GITHUB PAGES // SIGNAL END</span>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 VITORIO</span>
+      <span id="visits" hidden>VISITS <b></b></span>
+      <a href="#home"><span data-en="Back to top">返回顶部</span><svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
   </footer>
-
-  <script>
-    (function () {
-      // 始终播放动效：不跟随系统的“减少动态效果”设置
-      var reduce = false;
-
-      /* 打字机 */
-      var tagline = '工业物理世界与智能软件融合者';
-      var el = document.getElementById('tagline');
-      if (el) {
-        if (reduce) {
-          el.textContent = tagline;
-        } else {
-          var i = 0;
-          setTimeout(function type() {
-            if (i <= tagline.length) {
-              el.textContent = tagline.slice(0, i);
-              i++;
-              setTimeout(type, i < 4 ? 180 : 85);
-            }
-          }, 500);
-        }
-      }
-
-      /* 入场动画 */
-      var nodes = document.querySelectorAll('.reveal');
-      if (reduce || !('IntersectionObserver' in window)) {
-        nodes.forEach(function (n) { n.classList.add('is-in'); });
-      } else {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-in');
-              io.unobserve(e.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        nodes.forEach(function (n) { io.observe(n); });
-      }
-
-      /* 背景粒子 */
-      var canvas = document.getElementById('bgCanvas');
-      if (!canvas || reduce) return;
-      var ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      var w, h, dpr;
-      var points = [];
-      var COUNT = 56;
-      var LINK = 130;
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        canvas.style.width = w + 'px';
-        canvas.style.height = h + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function seed() {
-        points = [];
-        for (var i = 0; i < COUNT; i++) {
-          points.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            r: Math.random() * 1.6 + 0.6,
-            c: Math.random() > 0.72 ? '255,46,151' : '0,234,255'
-          });
-        }
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (var i = 0; i < points.length; i++) {
-          var p = points[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
-          if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + p.c + ',0.55)';
-          ctx.fill();
-        }
-        for (var a = 0; a < points.length; a++) {
-          for (var b = a + 1; b < points.length; b++) {
-            var dx = points[a].x - points[b].x;
-            var dy = points[a].y - points[b].y;
-            var d = Math.sqrt(dx * dx + dy * dy);
-            if (d < LINK) {
-              var alpha = (1 - d / LINK) * 0.16;
-              ctx.strokeStyle = 'rgba(0,234,255,' + alpha + ')';
-              ctx.lineWidth = 0.6;
-              ctx.beginPath();
-              ctx.moveTo(points[a].x, points[a].y);
-              ctx.lineTo(points[b].x, points[b].y);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-
-      var raf = null;
-      function loop() {
-        draw();
-        raf = requestAnimationFrame(loop);
-      }
-
-      resize();
-      seed();
-      loop();
-
-      var resizeTimer;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () { resize(); seed(); }, 200);
-      });
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          if (raf) { cancelAnimationFrame(raf); raf = null; }
-        } else if (!raf && !reduce) {
-          loop();
-        }
-      });
-    })();
-  </script>
-  <script>
-    /* 项目图片轮播：往 .carousel-track 里加 <img> 即可；≥2 张自动出现箭头/圆点/滑动 */
-    (function () {
-      var roots = document.querySelectorAll('[data-carousel]');
-      if (!roots.length) return;
-
-      Array.prototype.forEach.call(roots, function (root) {
-        var track = root.querySelector('.carousel-track');
-        if (!track) return;
-        var imgs = Array.prototype.filter.call(track.children, function (n) { return n.tagName === 'IMG'; });
-        if (imgs.length <= 1) return;
-
-        var real = imgs.length;
-        var firstClone = imgs[0].cloneNode(true);
-        var lastClone = imgs[real - 1].cloneNode(true);
-        firstClone.alt = ''; firstClone.setAttribute('aria-hidden', 'true');
-        lastClone.alt = ''; lastClone.setAttribute('aria-hidden', 'true');
-        track.appendChild(firstClone);
-        track.insertBefore(lastClone, imgs[0]);
-
-        var index = 1;
-        var busy = false;
-        var dragging = false;
-        var startX = 0, startY = 0, dx = 0, axis = '';
-
-        root.setAttribute('tabindex', '0');
-        root.setAttribute('role', 'region');
-        root.setAttribute('aria-roledescription', 'carousel');
-        root.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-        var prev = document.createElement('button');
-        prev.type = 'button';
-        prev.className = 'carousel-btn prev';
-        prev.setAttribute('aria-label', '上一张');
-        prev.textContent = '‹';
-        root.appendChild(prev);
-
-        var next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'carousel-btn next';
-        next.setAttribute('aria-label', '下一张');
-        next.textContent = '›';
-        root.appendChild(next);
-
-        var count = document.createElement('span');
-        count.className = 'carousel-count';
-        count.setAttribute('aria-hidden', 'true');
-        root.appendChild(count);
-
-        var dotsWrap = document.createElement('div');
-        dotsWrap.className = 'carousel-dots';
-        var dots = [];
-        for (var d = 0; d < real; d++) {
-          (function (n) {
-            var dot = document.createElement('button');
-            dot.type = 'button';
-            dot.setAttribute('aria-label', '第 ' + (n + 1) + ' 张');
-            dot.addEventListener('click', function () { goTo(n + 1); });
-            dotsWrap.appendChild(dot);
-            dots.push(dot);
-          })(d);
-        }
-        root.insertAdjacentElement('afterend', dotsWrap);
-
-        function pad(n) { return (n < 10 ? '0' : '') + n; }
-        function current() { return ((index - 1) % real + real) % real + 1; }
-        function paint() {
-          var c = current();
-          count.textContent = pad(c) + ' / ' + pad(real);
-          for (var k = 0; k < dots.length; k++) {
-            var on = k + 1 === c;
-            dots[k].classList.toggle('active', on);
-            dots[k].setAttribute('aria-pressed', on ? 'true' : 'false');
-          }
-        }
-        function jump() {
-          track.style.transition = 'none';
-          track.style.transform = 'translateX(-' + (index * 100) + '%)';
-          void track.offsetWidth;
-          track.style.transition = '';
-        }
-        function settle() {
-          busy = true;
-          track.style.transition = '';
-          track.style.transform = 'translateX(-' + (index * 100) + '%)';
-          paint();
-          setTimeout(function () {
-            if (index > real) { index = 1; jump(); paint(); }
-            else if (index === 0) { index = real; jump(); paint(); }
-            busy = false;
-          }, 470);
-        }
-        function go(dir) {
-          if (busy || dragging) return;
-          index += dir;
-          settle();
-        }
-        function goTo(target) {
-          if (busy || dragging || target === index) return;
-          index = target;
-          settle();
-        }
-
-        index = 1;
-        jump();
-        paint();
-
-        root.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-          else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-        });
-        prev.addEventListener('click', function () { go(-1); });
-        next.addEventListener('click', function () { go(1); });
-
-        root.addEventListener('pointerdown', function (e) {
-          if (busy) return;
-          if (e.button !== undefined && e.button !== 0) return;
-          if (e.target && e.target.closest && e.target.closest('button')) return;
-          dragging = true;
-          startX = e.clientX; startY = e.clientY;
-          dx = 0; axis = '';
-          track.style.transition = 'none';
-        });
-        document.addEventListener('pointermove', function (e) {
-          if (!dragging) return;
-          var mx = e.clientX - startX, my = e.clientY - startY;
-          if (!axis) {
-            if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
-            axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
-            if (axis === 'y') { dragging = false; track.style.transition = ''; return; }
-          }
-          if (axis !== 'x') return;
-          dx = mx;
-          track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + dx + 'px))';
-        });
-        function endDrag() {
-          if (!dragging) return;
-          dragging = false;
-          if (axis === 'x' && Math.abs(dx) > 40) {
-            index += dx < 0 ? 1 : -1;
-            dx = 0; axis = '';
-            settle();
-          } else {
-            track.style.transition = '';
-            track.style.transform = 'translateX(-' + (index * 100) + '%)';
-            dx = 0; axis = '';
-          }
-        }
-        document.addEventListener('pointerup', endDrag);
-        document.addEventListener('pointercancel', endDrag);
-
-        var autoTimer = null;
-        function startAuto() {
-          if (autoTimer) return;
-          autoTimer = setInterval(function () {
-            if (document.hidden || dragging || busy) return;
-            if (root.matches && root.matches(':hover')) return;
-            go(1);
-          }, 6000);
-        }
-        function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
-        root.addEventListener('pointerenter', stopAuto);
-        root.addEventListener('pointerleave', startAuto);
-        root.addEventListener('focusin', stopAuto);
-        root.addEventListener('focusout', startAuto);
-        startAuto();
-      });
-    })();
-  </script>
-  <script>
-    /* 访问计数：Abacus 免费公共计数器（无账号、无 Cookie，每次新会话 +1） */
-    (function () {
-      var el = document.getElementById('visitCount');
-      if (!el) return;
-      var base = 'https://abacus.jasoncameron.dev';
-      var ns = '504093361-droid';
-      var key = 'portfolio';
-      var counted = false;
-      try { counted = sessionStorage.getItem('pv_counted') === '1'; } catch (e) {}
-      var url = base + (counted ? '/get/' : '/hit/') + ns + '/' + key;
-      fetch(url, { cache: 'no-store' })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
-        .then(function (data) {
-          if (typeof data.value !== 'number') throw new Error('bad payload');
-          el.textContent = data.value.toLocaleString('en-US');
-          try { sessionStorage.setItem('pv_counted', '1'); } catch (e) {}
-        })
-        .catch(function () {
-          el.textContent = '—';
-        });
-    })();
-  </script>
+  <dialog aria-labelledby="project-title">
+    <form method="dialog">
+      <button aria-label="关闭项目详情" data-label="Close project details" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </form>
+    <div class="detail-content"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
 </body>
 </html>
