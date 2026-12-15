@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【你的名字】 · 个人名片</title>
+  <meta name="description" content="【你的名字】的个人项目经历：工业数据采集、SCADA 系统、C#/.NET 桌面应用开发。">
+  <meta property="og:title" content="【你的名字】 · 个人名片">
+  <meta property="og:description" content="工业软件与数据采集方面的项目经历。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #111832;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-border: rgba(255, 255, 255, 0.10);
+      --text: #e8ecf8;
+      --text-dim: #9aa4c2;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --code-bg: rgba(255, 255, 255, 0.06);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --card-border: #e3e7f2;
+      --text: #141a2e;
+      --text-dim: #5b6684;
+      --code-bg: #eef1f8;
+      --shadow: 0 16px 40px rgba(20, 26, 46, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 500px at 12% -8%, rgba(124, 92, 255, 0.22), transparent 60%),
+        radial-gradient(800px 480px at 88% 0%, rgba(34, 211, 238, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+    /* ---------- 导航 ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 62px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.4px; font-size: 15px; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--text-dim); }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      width: 38px; height: 38px;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* ---------- 首屏 ---------- */
+    .hero { padding: 88px 0 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; letter-spacing: 0.6px;
+      color: var(--accent-2);
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .eyebrow i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #34d399; display: inline-block;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.16);
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 60px);
+      line-height: 1.15;
+      margin: 22px 0 14px;
+      letter-spacing: -0.5px;
+    }
+    .grad {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      color: var(--text-dim);
+      font-size: clamp(16px, 2.2vw, 19px);
+      max-width: 760px;
+      margin: 0 0 30px;
+    }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--card-border);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn.primary {
+      background: linear-gradient(100deg, var(--accent), #5b7cfa);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(124, 92, 255, 0.32);
+    }
+    .btn.ghost { background: var(--card); }
+
+    /* ---------- 通用块 ---------- */
+    section { padding: 54px 0; }
+    .sec-head { margin-bottom: 26px; }
+    .sec-kicker {
+      color: var(--accent-2);
+      font-size: 12.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: clamp(24px, 3.4vw, 32px);
+      margin: 8px 0 6px;
+      letter-spacing: -0.3px;
+    }
+    .sec-desc { color: var(--text-dim); font-size: 15px; margin: 0; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- 关于 ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+    }
+    .about-grid p { margin: 0 0 12px; color: var(--text-dim); }
+    .about-grid p strong { color: var(--text); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip {
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text-dim);
+    }
+    .facts { display: grid; gap: 10px; }
+    .fact {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      background: var(--card);
+      font-size: 14px;
+    }
+    .fact span:first-child { color: var(--text-dim); }
+
+    /* ---------- 项目 ---------- */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .project {
+      display: flex; flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .project-media {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .project-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .project h3 { margin: 0; font-size: 19px; }
+    .project p { margin: 0; color: var(--text-dim); font-size: 14px; }
+    .project ul {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      color: var(--text-dim);
+      font-size: 13.5px;
+    }
+    .project li { margin-bottom: 4px; }
+    .project .chips { margin-top: auto; padding-top: 8px; }
+    .project-link {
+      font-size: 13.5px; font-weight: 600; color: var(--accent-2);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .project.placeholder {
+      border-style: dashed;
+      align-items: center; justify-content: center;
+      text-align: center;
+      color: var(--text-dim);
+      min-height: 320px;
+      padding: 28px;
+    }
+
+    /* ---------- 时间线 ---------- */
+    .timeline { position: relative; margin: 0; padding: 4px 0 4px 26px; list-style: none; }
+    .timeline::before {
+      content: "";
+      position: absolute; left: 6px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+      border-radius: 2px;
+    }
+    .timeline li { position: relative; padding: 0 0 26px 8px; }
+    .timeline li:last-child { padding-bottom: 4px; }
+    .timeline li::before {
+      content: "";
+      position: absolute; left: -26px; top: 7px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+    }
+    .tl-time { font-size: 12.5px; color: var(--accent-2); font-weight: 700; letter-spacing: 0.6px; }
+    .tl-title { font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+    .tl-desc { margin: 0; color: var(--text-dim); font-size: 14px; }
+
+    /* ---------- 视频 ---------- */
+    .video-box {
+      border: 1px dashed var(--card-border);
+      border-radius: var(--radius);
+      padding: 34px 24px;
+      text-align: center;
+      color: var(--text-dim);
+      background: var(--card);
+    }
+    .video-box strong { color: var(--text); }
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 60px; }
+      section { padding: 40px 0; }
+    }
+
+    /* ---------- 联系 ---------- */
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 26px 0 34px;
+      color: var(--text-dim);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    /* ---------- 细节 ---------- */
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    details summary { cursor: pointer; color: var(--accent-2); font-size: 14px; }
+    details { margin-top: 14px; }
+    ::selection { background: rgba(124, 92, 255, 0.35); }
+  </style>
+  <script>
+    // 尽早设定主题，避免浅色模式用户看到一闪的深色
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">【你的名字】<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#projects">项目</a>
+      <a href="#timeline">经历</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">☀️</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 首屏 ===================== -->
+  <section class="hero">
+    <span class="eyebrow"><i></i> 工业软件 · 数据采集 · 桌面应用</span>
+    <h1>你好，我是<span class="grad">【你的名字】</span></h1>
+    <p class="lead">
+      从 PLC 到界面的一整条链路：负责过批量生产数据采集与调度的多端系统，
+      使用 C# / .NET 构建数据采集、边缘通信、MES 集成与桌面客户端。
+      以下是做过的一些东西。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">查看项目 ↓</a>
+      <a class="btn ghost" href="https://github.com/504093361-droid" target="_blank" rel="noopener">GitHub 主页</a>
+      <a class="btn ghost" href="#contact">联系我</a>
+    </div>
+  </section>
+
+  <!-- ===================== 关于 ===================== -->
+  <section id="about">
+    <div class="sec-head">
+      <div class="sec-kicker">About</div>
+      <h2>在做什么</h2>
+      <p class="sec-desc">【一句话介绍你自己，例如：多年工业自动化行业软件开发经验，专注数据采集与 SCADA 系统】</p>
+    </div>
+    <div class="about-grid">
+      <div class="panel">
+        <p>
+          <strong>【替换成你的自我介绍】</strong>这里写你的工作重点、擅长的方向，
+          以及你最想让人了解的两三件事。建议 3–5 句话，不要太长。
+        </p>
+        <p>
+          我做过的系统覆盖 <strong>现场设备采集</strong>（Modbus / OPC UA）、
+          <strong>消息通信</strong>（MQTT）、<strong>业务集成</strong>（MES / WMS）、
+          以及 <strong>桌面交互</strong>（WPF）等环节。
+        </p>
+        <p>
+          【如果有想补充的经历，比如主导过什么、解决过什么现场问题，写在这里。】
+        </p>
+        <div class="chips">
+          <span class="chip">C#</span>
+          <span class="chip">.NET</span>
+          <span class="chip">WPF</span>
+          <span class="chip">MQTT</span>
+          <span class="chip">Modbus</span>
+          <span class="chip">OPC UA</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">SQL Server</span>
+          <span class="chip">Python</span>
+          <span class="chip">PowerShell</span>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>方向</span><span>工业数据采集 / SCADA</span></div>
+        <div class="fact"><span>技术栈</span><span>C# · .NET · WPF</span></div>
+        <div class="fact"><span>现场协议</span><span>Modbus · OPC UA</span></div>
+        <div class="fact"><span>消息</span><span>MQTT</span></div>
+        <div class="fact"><span>【可加】</span><span>【所在城市 / 经验年限】</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 项目 ===================== -->
+  <section id="projects">
+    <div class="sec-head">
+      <div class="sec-kicker">Projects</div>
+      <h2>项目经历</h2>
+      <p class="sec-desc">下面是近期的两个项目，图片和文字都可以替换。</p>
+    </div>
+    <div class="projects">
+
+      <article class="project">
+        <div class="project-media">
+          <!-- 替换截图：把这张占位图换成 assets/batch-scada.png -->
+          <img src="assets/placeholder.svg" alt="Batch-SCADA 项目截图（占位图）" loading="lazy">
+        </div>
+        <div class="project-body">
+          <h3>Batch-SCADA</h3>
+          <p>批量生产数据采集与调度系统：多端桌面应用 + 边缘采集 + MES 集成。</p>
+          <ul>
+            <li>4 个 WPF 桌面端：中央看板、称重操作台、WMS 收货、采集器界面</li>
+            <li>Collector.Edge：Modbus / OPC UA 采集 → MQTT 发布</li>
+            <li>MQTT 标准流 / retained 快照 / 设备状态；断线重连与幂等处理</li>
+            <li>MySQL、SQL Server（WinCC 只读）、MES 接口集成与 Excel 报表</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">C#</span><span class="chip">.NET</span><span class="chip">WPF</span>
+            <span class="chip">MQTT</span><span class="chip">Modbus</span><span class="chip">OPC UA</span>
+          </div>
+          <a class="project-link" href="https://github.com/504093361-droid/Batch-SCADA" target="_blank" rel="noopener">查看仓库 →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <img src="assets/placeholder.svg" alt="YK_IOT 项目截图（占位图）" loading="lazy">
+        </div>
+        <div class="project-body">
+          <h3>YK_IOT</h3>
+          <p>一个物联网相关的 C# 项目。</p>
+          <ul>
+            <li>【补充项目亮点：做了什么、用了什么技术、解决了什么问题】</li>
+            <li>【如果涉密，可以只写成「工业物联网设备接入与数据上报」这样的概括】</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">C#</span><span class="chip">IoT</span>
+          </div>
+          <a class="project-link" href="https://github.com/504093361-droid/YK_IOT" target="_blank" rel="noopener">查看仓库 →</a>
+        </div>
+      </article>
+
+      <article class="project placeholder">
+        <div>＋</div>
+        <p>你的下一个项目</p>
+        <p style="font-size:13px">把 HTML 里这张卡片复制一份，改文字和图片即可。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== 经历 ===================== -->
+  <section id="timeline">
+    <div class="sec-head">
+      <div class="sec-kicker">Timeline</div>
+      <h2>工作 / 学习经历</h2>
+      <p class="sec-desc">【不想公开具体公司名的话，可以只写角色和方向。不需要就整段删掉。】</p>
+    </div>
+    <div class="panel">
+      <ol class="timeline">
+        <li>
+          <div class="tl-time">【2024 — 至今】</div>
+          <div class="tl-title">【职位 · 公司】</div>
+          <p class="tl-desc">【做了什么，重点写成果：例如「主导批量产线数据采集系统，覆盖 4 个桌面端与边缘采集」。】</p>
+        </li>
+        <li>
+          <div class="tl-time">【2022 — 2024】</div>
+          <div class="tl-title">【职位 · 公司】</div>
+          <p class="tl-desc">【同上。】</p>
+        </li>
+        <li>
+          <div class="tl-time">【更早】</div>
+          <div class="tl-title">【学习 / 其他经历】</div>
+          <p class="tl-desc">【可以只保留最重要的 2–3 条。】</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 视频 ===================== -->
+  <section id="video">
+    <div class="sec-head">
+      <div class="sec-kicker">Video</div>
+      <h2>项目演示</h2>
+      <p class="sec-desc">视频不要上传到 GitHub，用 B 站视频嵌入即可（下面是做法）。</p>
+    </div>
+    <div class="video-box">
+      <p><strong>没有视频就删掉这一段。</strong></p>
+      <p>想看效果，按下面步骤嵌入 B 站视频：</p>
+      <details style="text-align:left">
+        <summary>点击查看：如何嵌入 B 站视频</summary>
+        <p>1. 在 B 站打开你的视频，点「分享」→「嵌入代码」，复制得到的 iframe。<br>
+           2. 把下面这段里的 <code>BVxxxx</code> 换成你的视频号，粘贴到本段位置（把这段 <code>&lt;details&gt;</code> 整段删掉也行）。</p>
+<pre>&lt;iframe src="https://player.bilibili.com/player.html?bvid=BVxxxx&amp;page=1"
+        style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px"
+        allowfullscreen&gt;&lt;/iframe&gt;</pre>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== 联系 ===================== -->
+  <section id="contact">
+    <div class="sec-head">
+      <div class="sec-kicker">Contact</div>
+      <h2>联系我</h2>
+      <p class="sec-desc">【把下面两处改成你真实的邮箱和链接；不想公开手机号就别写。】</p>
+    </div>
+    <div class="panel">
+      <p style="margin:0;color:var(--text-dim);font-size:15px">
+        想聊项目、合作或者只是问问实现细节，都欢迎。
+      </p>
+      <div class="contact-row">
+        <a class="btn primary" href="mailto:【你的邮箱】@example.com">✉️ 发邮件</a>
+        <a class="btn ghost" href="https://github.com/504093361-droid" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="assets/resume.pdf">📄 查看简历</a>
+      </div>
+      <p style="margin:14px 0 0;color:var(--text-dim);font-size:13px">
+        【如果还没放简历，删掉「查看简历」按钮；把 PDF 改名 resume.pdf 放到 assets/ 即可。】
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 【你的名字】 · 2026</span>
+  <span>用 GitHub Pages 托管</span>
+</footer>
+
+<script>
+  // 深浅色切换（默认跟随系统，手动切换后记住选择）
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    apply(root.getAttribute('data-theme') || 'dark');
+
+    function apply(t) {
+      root.setAttribute('data-theme', t);
+      btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>
