@@ -1,30 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="项目截图占位图">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b2140"/>
-      <stop offset="0.55" stop-color="#101736"/>
-      <stop offset="1" stop-color="#0b1020"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05080f"/>
+      <stop offset="0.55" stop-color="#070c18"/>
+      <stop offset="1" stop-color="#04060d"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.2" cy="0.1" r="0.9">
-      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.35"/>
-      <stop offset="0.6" stop-color="#22d3ee" stop-opacity="0.06"/>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00eaff"/>
+      <stop offset="0.55" stop-color="#00eaff"/>
+      <stop offset="0.56" stop-color="#ff2e97"/>
+      <stop offset="1" stop-color="#ff2e97"/>
+    </linearGradient>
+    <radialGradient id="glowC" cx="0.15" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#00eaff" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    <radialGradient id="glowP" cx="0.9" cy="0.95" r="0.8">
+      <stop offset="0" stop-color="#ff2e97" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#00eaff" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.035"/>
     </pattern>
   </defs>
-  <rect width="1200" height="675" fill="url(#g)"/>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
   <rect width="1200" height="675" fill="url(#grid)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <g fill="none" stroke="#7c5cff" stroke-opacity="0.55" stroke-width="2">
-    <rect x="120" y="150" width="420" height="250" rx="16"/>
-    <rect x="660" y="150" width="420" height="250" rx="16"/>
-    <path d="M120 450h960" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <rect width="1200" height="675" fill="url(#glowC)"/>
+  <rect width="1200" height="675" fill="url(#glowP)"/>
+  <rect width="1200" height="675" fill="url(#scan)"/>
+
+  <!-- 边框与角标 -->
+  <path d="M60 30H1080L1170 120V585L1080 675H120L30 585V120Z" fill="none" stroke="url(#neon)" stroke-opacity="0.55" stroke-width="2"/>
+  <g fill="none" stroke="#00eaff" stroke-width="3" stroke-opacity="0.9" filter="url(#glow)">
+    <path d="M82 52H240"/>
+    <path d="M60 80V180"/>
+    <path d="M1118 52H960"/>
+    <path d="M1140 80V180"/>
+    <path d="M82 623H240"/>
+    <path d="M60 595V495"/>
+    <path d="M1118 623H960"/>
+    <path d="M1140 595V495"/>
   </g>
-  <g fill="#e8ecf8" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle">
-    <text x="600" y="160" font-size="30" font-weight="700" fill-opacity="0.9">把这里换成你的项目截图</text>
-    <text x="600" y="430" font-size="22" fill-opacity="0.6">建议 16:9，宽度 1200px 左右，png / jpg 均可</text>
-    <text x="600" y="470" font-size="20" fill-opacity="0.45">放到 assets/ 目录，然后在 index.html 里改图片路径</text>
+
+  <!-- 中心内容 -->
+  <g font-family="Consolas, 'Cascadia Code', 'Microsoft YaHei', monospace" text-anchor="middle">
+    <text x="600" y="238" font-size="20" letter-spacing="6" fill="#00eaff" fill-opacity="0.85">[ PROJECT SCREENSHOT ]</text>
+    <text x="600" y="330" font-size="50" font-weight="700" fill="#ffffff" filter="url(#glow)">在此替换为项目截图</text>
+    <text x="600" y="392" font-size="22" fill="#8fa3bd">16:9 · 宽度 1200px · png / jpg</text>
+    <text x="600" y="436" font-size="20" fill="#8fa3bd" fill-opacity="0.8">放到 assets/ 目录，然后在 index.html 里改图片路径</text>
+  </g>
+
+  <!-- 装饰线 -->
+  <g stroke="url(#neon)" stroke-opacity="0.45" stroke-width="1">
+    <path d="M240 470H960"/>
+    <path d="M420 500H780"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="14" letter-spacing="3" fill="#8fa3bd" fill-opacity="0.7">
+    <text x="82" y="640">SYS // SCREENSHOT_PLACEHOLDER</text>
+    <text x="1118" y="640" text-anchor="end">VITORIO</text>
   </g>
 </svg>
